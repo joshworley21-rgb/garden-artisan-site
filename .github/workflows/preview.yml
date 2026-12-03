@@ -1,0 +1,76 @@
+# Builds every open pull request and uploads it to public_html/preview, which
+# Hostinger serves at https://preview.jw-gardenservices.co.uk.
+# The latest PR to be opened or updated is the one on the preview site.
+#
+# The preview is the PR merged into main, so it shows exactly what the live
+# site would look like after tapping Merge. It's set to noindex and redirects
+# to itself, never to the live site.
+name: Preview
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch to preview
+        required: true
+        default: main
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    # Only PRs from this repo; a fork's PR can't push to our branches anyway.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || '' }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:deploy
+
+      - name: Make the build safe for the preview host
+        env:
+          PREVIEW_LABEL: "${{ github.event_name == 'pull_request' && format('Preview of PR #{0}', github.event.pull_request.number) || format('Preview of {0}', inputs.ref) }}"
+        run: node scripts/prepare-preview.mjs
+
+      # Uploads into public_html/preview over FTP, using a Hostinger FTP account
+      # that can only see that folder, so it can't touch the live site.
+      - name: Upload to preview.jw-gardenservices.co.uk
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.PREVIEW_FTP_SERVER }}
+          username: ${{ secrets.PREVIEW_FTP_USERNAME }}
+          password: ${{ secrets.PREVIEW_FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/enquiry-config.php
+
+      - name: Comment the preview link on the PR
+        if: github.event_name == 'pull_request' && github.event.action == 'opened'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} \
+            --body "Preview is up: https://preview.jw-gardenservices.co.uk (give Hostinger a minute or two to pick it up)."
