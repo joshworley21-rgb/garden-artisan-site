@@ -101,11 +101,11 @@ const AreaDetail = () => {
                     close by who turns up when they say they will and does a proper job.
                   </p>
                   <p>
-                    We are based in Bierton, Aylesbury, and we cover {area.postcodes}. Call{' '}
+                    We&rsquo;re based in Bierton, Aylesbury, and we cover {area.postcodes}. Call{' '}
                     <a href="tel:+447950636954" className="text-primary underline underline-offset-4">
                       07950 636954
                     </a>{' '}
-                    and we will tell you honestly whether your {area.town} garden is on our round and what a
+                    and we&rsquo;ll tell you honestly whether your {area.town} garden is on our round and what a
                     visit would cost.
                   </p>
                 </div>
