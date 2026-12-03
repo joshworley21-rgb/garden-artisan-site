@@ -1,73 +1,117 @@
-import { images } from '@/lib/images';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { allProjects } from '@/lib/projects';
 
-const sourceImages = [
-  { key: 'jw-work-lupins-lawn', alt: 'Dark red lupins and salvias at the edge of a large striped lawn, with a beech hedge and garden room behind' },
-  { key: 'jw-work-kitchen-garden-border', alt: 'Newly planted and mulched kitchen garden border with yew cones beside a gravel path and hazel hurdle fence' },
-  { key: 'jw-work-20210721_144520', alt: 'Colourful herbaceous border in full summer flower beside a striped, freshly mown lawn' },
-  { key: 'jw-work-20210327_145115', alt: 'Large border cleared and prepared for replanting in a countryside garden' },
-  { key: 'jw-work-20250507_134138', alt: 'Ceanothus in full bloom beside a stone wall with countryside views, garden maintained near Aylesbury' },
-  { key: 'jw-work-20230526_090054', alt: 'Tall garden hedge freshly cut level along the top, with clippings on the lawn below' },
-  { key: 'jw-work-20250529_160433', alt: 'Freshly cleaned Indian sandstone patio, wet after washing, with rattan furniture and a pot of campanula' },
-  { key: 'jw-g1', alt: 'Striped lawn with clipped box, purple alliums in flower and wisteria on the trellis behind' },
-  { key: 'jw-g2', alt: 'Cut flower garden of echinacea, salvia and achillea planted through gravel in front of a timber cart lodge' },
-  { key: 'jw-g3', alt: 'Newly planted and staked screening trees along a new close-board fence beside a lawn' },
-  { key: 'jw-g4', alt: 'Two new timber raised beds on gravel, filled with compost, with daffodils flowering behind' },
-  { key: 'jw-g5', alt: 'New timber picket fence installed along a front garden boundary with the soil made good behind it' },
-  { key: 'jw-g6', alt: 'New front garden planting scheme, edged with granite setts beside a gravel path, with a multi-stem birch against a new fence' },
-  { key: 'jw-g7', alt: 'Timber pergola built over a sandstone paved seating area set into a lawn' },
-  { key: 'jw-g8', alt: 'Border prepared with plants still in their pots, set out in position ready to be planted' },
-  { key: 'jw-g9', alt: 'Four large raised beds built from railway sleepers on a lawn, filled with soil' },
-].map((item) => ({ ...item, image: images[item.key] }));
+/**
+ * Homepage "Recent work": six hand-picked photos in a fixed order, not the
+ * whole portfolio. One large feature photo and five smaller ones, each
+ * captioned (reusing its Our Work caption) and linking to the service it
+ * shows. Everything else lives on /our-work.
+ *
+ * Fixed order on purpose. The old version shuffled on every load, so the
+ * first photo a visitor saw was luck, and the prerendered HTML never matched
+ * what React rendered.
+ */
+const services = {
+  maintenance: { label: 'Garden Maintenance', to: '/services/garden-maintenance' },
+  planting: { label: 'Garden Design & Planting', to: '/services/garden-design-and-planting' },
+  landscaping: { label: 'Landscaping & Patios', to: '/services/landscaping-and-patios' },
+} as const;
 
-// Fisher–Yates shuffle — runs once per page load so the order is random each visit.
-const galleryImages = [...sourceImages];
-for (let i = galleryImages.length - 1; i > 0; i--) {
-  const j = Math.floor(Math.random() * (i + 1));
-  [galleryImages[i], galleryImages[j]] = [galleryImages[j], galleryImages[i]];
-}
+const picks: { key: string; service: keyof typeof services }[] = [
+  { key: 'jw-work-lupins-lawn', service: 'maintenance' },
+  { key: 'jw-work-kitchen-garden-border', service: 'planting' },
+  { key: 'jw-work-20230526_090054', service: 'maintenance' },
+  { key: 'jw-g7', service: 'landscaping' },
+  { key: 'jw-work-new-turf', service: 'landscaping' },
+  { key: 'jw-g1', service: 'maintenance' },
+];
+
+const tiles = picks.map(({ key, service }) => {
+  const project = allProjects.find((p) => p.key === key);
+  if (!project) throw new Error(`GallerySection: no Our Work entry for "${key}"`);
+  return { ...project, service: services[service] };
+});
 
 const GallerySection = () => {
   return (
     <section id="work" className="section-padding bg-background border-t border-border">
       <div className="container-wide">
-        {/* Section opener */}
-        <div className="mb-12 lg:mb-16">
+        <div className="mb-10 lg:mb-14">
           <p className="kicker font-body mb-6">Portfolio</p>
           <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end">
             <h2 className="lg:col-span-7 font-heading heading-section text-foreground">
               Our Recent Work
             </h2>
             <p className="lg:col-span-5 font-body text-muted-foreground leading-relaxed">
-              Some of the gardens we look after, and some of the landscaping we have built.
+              A few of the gardens we look after, and some of the work we&rsquo;ve built.
             </p>
           </div>
         </div>
 
-        {/* A column wall rather than a grid of identical squares: every photo keeps
-            the shape it was taken in, so tall borders stay tall and wide lawns stay
-            wide. The 2px gutter is the site's own hairline; any tighter and
-            adjacent photographs start reading as one picture. Square corners,
-            because at this spacing a radius only shows as background slivers
-            where four corners meet. */}
-        <div className="columns-2 lg:columns-3 gap-0.5 [column-fill:balance]">
-          {galleryImages.map((item, index) => (
-            <figure
-              key={item.key}
-              className="mb-0.5 break-inside-avoid overflow-hidden bg-muted"
-            >
-              <img
-                src={item.image.src}
-                srcSet={item.image.srcSet}
-                sizes="(max-width: 640px) 44vw, (max-width: 1024px) 43vw, 28vw"
-                width={item.image.width}
-                height={item.image.height}
-                alt={item.alt}
-                loading={index < 2 ? 'eager' : 'lazy'}
-                decoding="async"
-                className="w-full h-auto object-cover transition-transform duration-700 ease-out hover:scale-[1.02] motion-reduce:transform-none"
-              />
-            </figure>
-          ))}
+        {/* Phones: feature full width, then pairs, last one full width.
+            Desktop: feature spans 2x2 on the left, two stacked beside it,
+            then a row of three. */}
+        <ul className="grid grid-cols-2 lg:grid-cols-3 gap-0.5">
+          {tiles.map((tile, index) => {
+            const feature = index === 0;
+            const lastOnPhone = index === tiles.length - 1;
+            return (
+              <li
+                key={tile.key}
+                className={
+                  feature
+                    ? 'col-span-2 lg:row-span-2'
+                    : lastOnPhone
+                      ? 'col-span-2 lg:col-span-1'
+                      : ''
+                }
+              >
+                <Link
+                  to={tile.service.to}
+                  className="group relative block h-full overflow-hidden bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  <img
+                    src={tile.image.src}
+                    srcSet={tile.image.srcSet}
+                    sizes={
+                      feature
+                        ? '(min-width: 1024px) 60vw, 100vw'
+                        : lastOnPhone
+                          ? '(min-width: 1024px) 30vw, 100vw'
+                          : '(min-width: 1024px) 30vw, 50vw'
+                    }
+                    width={tile.image.width}
+                    height={tile.image.height}
+                    alt={tile.alt}
+                    loading={index < 2 ? 'eager' : 'lazy'}
+                    decoding="async"
+                    className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transform-none ${
+                      feature ? 'aspect-[4/3] lg:aspect-auto' : lastOnPhone ? 'aspect-[16/9] lg:aspect-[4/3]' : 'aspect-square sm:aspect-[4/3]'
+                    }`}
+                  />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/35 to-transparent px-3 pb-3 pt-12 sm:px-4 sm:pb-4">
+                    <p className={`font-body text-[0.7rem] sm:text-xs uppercase tracking-[0.08em] text-white/80 mb-1 ${feature || lastOnPhone ? '' : 'hidden sm:block'}`}>
+                      {tile.service.label}
+                    </p>
+                    <p className={`font-body font-medium text-white leading-snug ${feature ? 'text-base sm:text-lg' : 'text-[0.85rem] sm:text-[0.95rem]'}`}>
+                      {tile.title}
+                    </p>
+                  </div>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="mt-10 lg:mt-12 flex justify-center">
+          <Button variant="outline" size="lg" asChild>
+            <Link to="/our-work" className="group gap-2">
+              See all our work
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+          </Button>
         </div>
       </div>
     </section>
