@@ -2,23 +2,19 @@
  * Josh's Google Business Profile posts, newest first. The homepage shows the
  * latest three in "What we've been up to".
  *
- * The weekly SEO task adds each new post here in its pull request (from
- * January 2027), so merging the PR puts it on the site. Write them exactly as
- * posted: same words, spelling fixed only. Never invent a post.
+ * The data lives in posts.json so scripts can read and write it:
+ *  - The weekly SEO task adds each new post to the TOP of posts.json in its PR.
+ *  - When that PR is merged, .github/workflows/gbp-post.yml sends any post that
+ *    wasn't there before to Make, which publishes it to the Google profile.
  *
- * `date` is optional (YYYY-MM-DD). The first two below are older posts of
- * Josh's whose dates weren't recorded.
+ * Write posts exactly as Josh would post them. Never invent one.
+ * `date` is optional (YYYY-MM-DD).
  */
+import data from './posts.json';
+
 export interface GardenPost {
   date?: string;
   body: string;
 }
 
-export const posts: GardenPost[] = [
-  {
-    body: 'Pergola built and designed to fill an empty unusable space last week. Customers hoping to train their beautiful vines over the top to soften the look. Just a few cross braces to add to finish it off.',
-  },
-  {
-    body: 'Another recent job completed for a regular customer. Hedge tidied up and looking good for the autumn.',
-  },
-];
+export const posts: GardenPost[] = data;
