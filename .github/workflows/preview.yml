@@ -49,7 +49,7 @@ jobs:
 
       - name: Make the build safe for the preview host
         env:
-          PREVIEW_LABEL: ${{ github.event_name == 'pull_request' && format('Preview of PR #{0}', github.event.pull_request.number) || format('Preview of {0}', inputs.ref) }}
+          PREVIEW_LABEL: "${{ github.event_name == 'pull_request' && format('Preview of PR #{0}', github.event.pull_request.number) || format('Preview of {0}', inputs.ref) }}"
         run: node scripts/prepare-preview.mjs
 
       - name: Publish to preview branch
