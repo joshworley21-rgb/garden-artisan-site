@@ -16,11 +16,14 @@ const ServicesSection = () => {
           <p className="kicker font-body mb-6">What We Offer</p>
           <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end">
             <h2 className="lg:col-span-7 font-heading heading-section text-foreground">
-              Garden Services in Aylesbury &amp; Buckinghamshire
+              Garden Services across Bucks, Beds &amp; Herts
             </h2>
             <p className="lg:col-span-5 font-body text-muted-foreground leading-relaxed">
-              Garden maintenance, landscaping, planting and commercial grounds care, across
-              Aylesbury, Bierton and the towns and villages around them.
+              Garden maintenance, landscaping, planting and commercial grounds care, across{' '}
+              <Link to="/gardeners-in-aylesbury" className="underline underline-offset-4 decoration-border hover:text-foreground hover:decoration-foreground transition-colors">
+                Aylesbury
+              </Link>
+              , Bierton and the towns and villages around them.
             </p>
           </div>
         </div>

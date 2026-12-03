@@ -37,7 +37,10 @@ const HeroSection = () => {
       <div className="relative z-10 order-1 container-wide flex lg:h-full lg:items-center pt-[calc(var(--header-h)+1.75rem)] pb-8 sm:pt-[calc(var(--header-h)+2.5rem)] lg:py-0">
         <div className="max-w-[34rem] animate-fade-up">
           <p className="font-body text-sm sm:text-[0.95rem] text-muted-foreground mb-4 sm:mb-5">
-            Gardeners in Aylesbury &middot; since 2017
+            <Link to="/gardeners-in-aylesbury" className="underline-offset-4 hover:underline hover:text-foreground transition-colors">
+              Gardeners in Aylesbury
+            </Link>{' '}
+            &middot; since 2017
           </p>
 
           <h1 className="font-heading heading-hero text-foreground mb-6">
@@ -46,8 +49,8 @@ const HeroSection = () => {
 
           <p className="font-body text-foreground/80 text-[1.0625rem] sm:text-lg leading-relaxed mb-8 sm:mb-10 max-w-[30rem]">
             We look after gardens across Aylesbury, Bierton and the surrounding villages,
-            and grounds for schools, offices and care homes. Fully qualified, fully insured,
-            and always a free written quote.
+            and grounds for schools, offices and care homes. Qualified, insured, and always
+            a free written quote.
           </p>
 
           <Button variant="hero" size="xl" asChild>

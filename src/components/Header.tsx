@@ -160,6 +160,17 @@ const Header = () => {
             </Button>
           </nav>
 
+          {/* Phones: the number is otherwise buried in the menu, and most people
+              looking for a gardener on a phone want to ring. Tracked as a call by
+              the delegated tel: listener in src/lib/analytics.ts. */}
+          <div className="nav:hidden flex items-center gap-2">
+            <Button variant="hero" size="sm" className="gap-1.5 px-3.5" asChild>
+              <a href="tel:+447950636954" aria-label="Call JW Garden Services on 07950 636954">
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                Call
+              </a>
+            </Button>
+
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -169,6 +180,7 @@ const Header = () => {
           >
             {isMobileMenuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
           </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}
