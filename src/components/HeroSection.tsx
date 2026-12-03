@@ -190,9 +190,9 @@ const HeroSection = () => {
           </h1>
 
           <p className="font-body body-lead text-primary-foreground/80 max-w-2xl mb-8 sm:mb-10">
-            Weekly garden maintenance, landscaping and planting in and around Aylesbury.
-            We&rsquo;re based in Bierton, so most of the gardens we look after are just up
-            the road.
+            JW Garden Services keeps gardens across Aylesbury, Bierton and the surrounding
+            villages looking their best, from weekly maintenance to a full garden redesign.
+            Let us develop a space you can love, all year round.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
