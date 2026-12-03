@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import PostcodeChecker from '@/components/PostcodeChecker';
 import { areas as areaPages } from '@/lib/areas';
 
 // Sorted by driving distance from our Bierton base, capped at 12 (a tidy 6 x 2 grid).
@@ -38,7 +39,7 @@ const AreasSection = () => {
       <div className="container-wide">
         <div className="grid lg:grid-cols-2 gap-10 md:gap-12 lg:gap-16 items-center">
           {/* Copy */}
-          <div>
+          <div className="min-w-0">
             <p className="kicker font-body mb-6">Service Area</p>
             <h2 className="font-heading heading-section text-foreground mb-6">
               Areas We Cover
@@ -74,6 +75,10 @@ const AreasSection = () => {
                 we&rsquo;ll let you know.
               </span>
             </p>
+
+            <div className="mt-8">
+              <PostcodeChecker />
+            </div>
           </div>
 
           {/* Map */}
