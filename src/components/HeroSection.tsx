@@ -11,7 +11,7 @@ const heroPhoto = {
 
 const HeroSection = () => {
   return (
-    <section className="relative isolate overflow-hidden bg-hero-cream flex flex-col lg:block lg:h-[calc(100svh-var(--header-h))] lg:min-h-[560px] lg:max-h-[760px]">
+    <section className="relative isolate overflow-hidden border-b border-border bg-hero-cream flex flex-col lg:block lg:h-[calc(100svh-var(--header-h))] lg:min-h-[560px] lg:max-h-[760px]">
       {/* Media: full-bleed on desktop behind a cream wash from the left; on
           phones it sits under the text as its own block. */}
       <div className="relative h-[46svh] min-h-[280px] order-2 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[30%] lg:h-auto isolate">
