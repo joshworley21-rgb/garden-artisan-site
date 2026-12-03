@@ -1,5 +1,5 @@
-# Builds every open pull request and publishes it to the `preview` branch,
-# which Hostinger serves at https://preview.jw-gardenservices.co.uk.
+# Builds every open pull request and uploads it to public_html/preview, which
+# Hostinger serves at https://preview.jw-gardenservices.co.uk.
 # The latest PR to be opened or updated is the one on the preview site.
 #
 # The preview is the PR merged into main, so it shows exactly what the live
@@ -19,7 +19,7 @@ on:
         default: main
 
 permissions:
-  contents: write
+  contents: read
   pull-requests: write
 
 concurrency:
@@ -52,17 +52,23 @@ jobs:
           PREVIEW_LABEL: "${{ github.event_name == 'pull_request' && format('Preview of PR #{0}', github.event.pull_request.number) || format('Preview of {0}', inputs.ref) }}"
         run: node scripts/prepare-preview.mjs
 
-      - name: Publish to preview branch
-        env:
-          DEPLOY_BRANCH: preview
-          GIT_AUTHOR_NAME: github-actions[bot]
-          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-          GIT_COMMITTER_NAME: github-actions[bot]
-          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-        run: node scripts/publish-deploy.mjs
+      # Uploads into public_html/preview over FTP, using a Hostinger FTP account
+      # that can only see that folder, so it can't touch the live site.
+      - name: Upload to preview.jw-gardenservices.co.uk
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.PREVIEW_FTP_SERVER }}
+          username: ${{ secrets.PREVIEW_FTP_USERNAME }}
+          password: ${{ secrets.PREVIEW_FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/enquiry-config.php
 
       - name: Comment the preview link on the PR
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && github.event.action == 'opened'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
