@@ -17,7 +17,7 @@ const About = () => (
     <PageLayout
       eyebrow="About"
       title="Trained gardener, not a mow and go"
-      intro="I'm Josh. I got into gardening young, helping my grandad in his garden, then went on to study horticulture at BCA and did an apprenticeship before starting JW Garden Services in 2017."
+      intro="I'm Josh. I got into gardening young, helping my grandad in his garden, and by the time I left school I knew it was what I wanted to do. I studied horticulture at BCA, then did an apprenticeship before starting JW Garden Services in 2017."
     >
       <section className="section-padding bg-background">
         <div className="container-wide grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
