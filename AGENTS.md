@@ -212,6 +212,32 @@ What to notice:
 - **Short.** 15–60 words is normal for him. A longer seasonal tip can go to 90, but no more.
 - **A plain nudge at most** at the end, if any. Never "Get in touch today to utilise…": that's the one line he wrote that sounds like an advert.
 
+### How he talks (from a voice note)
+
+Josh asked how he got into gardening, in his own words:
+
+> I've always enjoyed being outside. Granddad was always in the garden whenever we went round, planting his veg, weeding. Always happy to lend a hand. Never wanted to be working in an office. I sort of fell into gardening, and that was that really. Never really looked back. Quite enjoy it. Always happy to help if I can.
+
+What to notice:
+- **Plain feelings, not big claims:** "I've always enjoyed", "quite enjoy it". Never "love", "passion" or "dedicated".
+- **Softeners:** "sort of", "quite", "a bit", "really". He understates rather than sells.
+- **Short, dropped-subject sentences:** "Never really looked back." "Always happy to lend a hand." Fine to use now and then.
+- **Easy endings:** "and that was that really". He doesn't land on a clever line.
+- **Concrete little details:** "planting his veg, weeding", not "a love of nature".
+
+### Making it sound less like AI
+
+AI copy gives itself away by being too neat. When you write as Josh:
+
+- **Don't make every sentence clever.** Cut lines that sound like a quote on a poster ("That keeps you honest", "It shows up in how much everything flowers"). Say the plain version.
+- **Don't keep building neat contrasts** like "X and Y aren't the same job" or "not just A, but B". Once on a page at most.
+- **Uneven is fine.** Paragraphs and sentences shouldn't all be the same length or shape. Leave in a short one-liner or a sentence that runs on a bit.
+- **Don't end each paragraph on a punchline.** Stop when the point's made, even if it ends flat.
+- **Use a softener or two**: "sort of", "quite", "a bit", "really", "hopefully". Real people hedge.
+- **Prefer his everyday verbs:** "sort out", "tidy up", "have a look", "get it booked in", "send over".
+- **Don't polish his own words.** If Josh supplies wording (a text, a voice note), keep his order and phrasing. Fix spelling and punctuation only, and drop "you know"s and "um"s.
+- **Stay professional on the website.** The voice is relaxed, but leave out personal asides (office jobs, audiobooks, family beyond a short mention) unless he asks for them.
+
 ### Words he'd never use
 
 "utilise", "outdoor space" (he says "garden"), "transformation", "stunning", "bespoke", "oasis", "haven", "curb appeal", "green-fingered", "hassle-free".
