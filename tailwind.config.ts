@@ -22,10 +22,15 @@ export default {
         nav: '960px',
       },
       fontFamily: {
+        'hero-serif': ['Fraunces', 'Georgia', 'serif'],
         heading: ['var(--font-heading)', 'system-ui', 'sans-serif'],
         body: ['var(--font-body)', 'system-ui', 'sans-serif'],
       },
       colors: {
+        'hero-cream': '#EDEBE2',
+        'hero-green': '#2E4A34',
+        'hero-ink': '#24302A',
+        'hero-terracotta': '#B3644A',
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

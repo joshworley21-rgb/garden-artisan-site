@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import '@fontsource/fraunces/500.css';
 import {
   heroPoster,
   heroPosterFallback,
@@ -111,20 +112,11 @@ const HeroSection = () => {
   }, [showVideo]);
 
   return (
-    <section className="relative flex flex-col overflow-hidden min-h-[560px] h-[calc(100svh-var(--header-h))] max-h-[820px]">
-      {/* Background Video with image poster fallback.
-          isolate, plus the video's own translateZ/willChange, give this its
-          own compositing layer up front: on Android Chrome, inserting an
-          autoplaying <video> mid-page forces the browser to promote it to a
-          new GPU layer at that exact moment, and the repaint that triggers
-          can flash/ghost whatever's stacked above it (the heading text here)
-          for a frame or two. Isolating both this layer and the text layer
-          below keeps that promotion from forcing a repaint of content it
-          doesn't actually overlap in paint order. */}
-      <div className="absolute inset-0 isolate">
+    <section className="relative isolate overflow-hidden bg-hero-cream flex flex-col lg:block lg:h-[calc(100svh-var(--header-h))] lg:min-h-[560px] lg:max-h-[760px]">
+      {/* Media: full-bleed on desktop behind a cream wash from the left; on
+          phones it sits under the text as its own block. */}
+      <div className="relative h-[46svh] min-h-[280px] order-2 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[30%] lg:h-auto isolate">
         <picture>
-          {/* Upright phones crop the landscape still to nothing but its middle,
-              so give them a frame cropped to shape instead. */}
           {poster === heroPoster && (
             <source
               media={heroPosterPortrait.media}
@@ -136,10 +128,10 @@ const HeroSection = () => {
             ref={imgRef}
             src={poster.src}
             srcSet={poster.srcSet}
-            sizes="100vw"
+            sizes="(min-width: 1024px) 70vw, 100vw"
             width={poster.width}
             height={poster.height}
-            alt="Beautiful English garden landscape maintained by JW Garden Services"
+            alt="A garden in Aylesbury looked after by JW Garden Services"
             fetchPriority="high"
             decoding="async"
             onError={() => setPoster(heroPosterFallback)}
@@ -164,42 +156,31 @@ const HeroSection = () => {
             style={{ transform: 'translateZ(0)', willChange: 'transform' }}
           />
         )}
-        {/* Two scrims that overlap only under the text. The old pair washed the
-            whole frame (0.20 even at the top), which flattened the planting;
-            these clear to transparent away from the lower left so the colour
-            comes back, while the corner the copy sits in stays dark enough. */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/5" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent" />
+        {/* Phones: cream fades down into the top of the video. Desktop: cream
+            fades right across the left of it, like a soft-focus edge. */}
+        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-hero-cream to-transparent lg:hidden" />
+        <div className="hidden lg:block absolute inset-y-0 left-0 w-[45%] bg-gradient-to-r from-hero-cream via-hero-cream/75 to-transparent" />
       </div>
 
-      {/* Content.
-
-          Anchored to the lower left rather than centred. The old composition
-          (pill badge, centred h1, centred subhead, centred button) is the
-          stock landing-page skeleton; sitting the text in one corner lets the
-          photograph behind it actually be a photograph. */}
-      <div className="relative isolate z-10 w-full mt-auto container-wide pb-14 sm:pb-20 pt-[calc(var(--header-h)+0.5rem)]">
-        <div className="max-w-4xl animate-fade-up">
-          <p className="font-body text-sm text-primary-foreground/75 mb-5">
-            Bierton, Aylesbury &middot; Gardening here since 2017
-          </p>
-
-          <h1 className="font-heading heading-hero text-primary-foreground mb-6">
-            Gardeners Across Bucks, Beds &amp; Herts
-            <span className="heading-hero-sub mt-3 text-primary-foreground/70">Transforming gardens with passion &amp; expertise</span>
+      <div className="relative z-10 order-1 container-wide flex lg:h-full lg:items-center pt-[calc(var(--header-h)+1.75rem)] pb-8 sm:pt-[calc(var(--header-h)+2.5rem)] lg:py-0">
+        <div className="max-w-[34rem] animate-fade-up">
+          <h1 className="font-hero-serif text-hero-green text-[2.6rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem] xl:text-[4rem] tracking-[-0.01em] mb-6">
+            Enjoy your garden again, without the work
           </h1>
 
-          <p className="font-body body-lead text-primary-foreground/80 max-w-2xl mb-8 sm:mb-10">
-            JW Garden Services keeps gardens across Aylesbury, Bierton and the surrounding
-            villages looking their best, from weekly maintenance to a full garden redesign.
-            Let us develop a space you can love, all year round.
+          <p className="font-body text-hero-ink/80 text-[1.0625rem] sm:text-lg leading-relaxed mb-8 sm:mb-10 max-w-[30rem]">
+            We look after gardens across Aylesbury, Bierton and the surrounding villages,
+            and grounds for schools, offices and care homes. Fully qualified, fully insured,
+            and always a free written quote.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <Button variant="hero" size="xl" asChild>
-              <Link to="/contact">Get in Touch</Link>
-            </Button>
-          </div>
+          <Link
+            to="/contact"
+            className="group inline-flex items-center gap-3 rounded-full bg-hero-terracotta px-7 py-4 font-body text-[0.95rem] sm:text-base font-medium text-white shadow-sm transition-colors hover:bg-hero-terracotta/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hero-terracotta focus-visible:ring-offset-2"
+          >
+            Tell us about your garden
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>
