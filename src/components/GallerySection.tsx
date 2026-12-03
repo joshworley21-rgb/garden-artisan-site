@@ -1,6 +1,8 @@
 import { images } from '@/lib/images';
 
 const sourceImages = [
+  { key: 'jw-work-lupins-lawn', alt: 'Dark red lupins and salvias at the edge of a large striped lawn, with a beech hedge and garden room behind' },
+  { key: 'jw-work-kitchen-garden-border', alt: 'Newly planted and mulched kitchen garden border with yew cones beside a gravel path and hazel hurdle fence' },
   { key: 'jw-work-20210721_144520', alt: 'Colourful herbaceous border in full summer flower beside a striped, freshly mown lawn' },
   { key: 'jw-work-20210327_145115', alt: 'Large border cleared and prepared for replanting in a countryside garden' },
   { key: 'jw-work-20250507_134138', alt: 'Ceanothus in full bloom beside a stone wall with countryside views, garden maintained near Aylesbury' },

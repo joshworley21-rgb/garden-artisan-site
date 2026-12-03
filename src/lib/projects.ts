@@ -37,6 +37,21 @@ const groups: GroupSeed[] = [
         alt: 'Striped lawn with clipped box, purple alliums in flower and wisteria on the trellis behind',
       },
       {
+        key: 'jw-work-lupins-lawn',
+        title: 'A big lawn striped up beside the border',
+        alt: 'Dark red lupins, salvias and black centaurea at the edge of a large striped lawn, with a beech hedge and garden room behind',
+      },
+      {
+        key: 'jw-work-lupins-salvia',
+        title: 'Lupins, salvias and a peony in early summer',
+        alt: 'Border of purple salvias and deep red lupins with a white peony and a purple smoke bush behind',
+      },
+      {
+        key: 'jw-work-penstemon-salvia',
+        title: 'Salvias and penstemons in full flower',
+        alt: 'Long border of purple salvias and red penstemons in front of a beech hedge on a sunny day',
+      },
+      {
         key: 'jw-work-20250507_134138',
         title: 'Ceanothus in full blue',
         alt: 'Ceanothus covered in blue flower above a stone wall, with grasses in a gravel-mulched border and open countryside behind',
@@ -45,6 +60,11 @@ const groups: GroupSeed[] = [
         key: 'jw-work-20250529_160433',
         title: 'Patio washed down',
         alt: 'Freshly cleaned Indian sandstone patio, wet after washing, with rattan furniture and a pot of campanula',
+      },
+      {
+        key: 'jw-work-winter-trough',
+        title: 'Winter planting in an old water trough',
+        alt: 'Galvanised trough planted for winter with skimmia, heathers, heucheras, carex and trailing ivy',
       },
     ],
   },
@@ -72,12 +92,27 @@ const groups: GroupSeed[] = [
         title: 'Cottage planting in a cut flower garden',
         alt: 'Cut flower garden of echinacea, salvia and achillea planted through gravel in front of a timber cart lodge',
       },
+      {
+        key: 'jw-work-kitchen-garden-border',
+        title: 'New border in a kitchen garden, freshly mulched',
+        alt: 'Newly planted and mulched border with yew cones and hydrangeas beside a gravel path, steel-edged beds and a hazel hurdle fence',
+      },
+      {
+        key: 'jw-work-pleached-border',
+        title: 'Replanting a border under pleached hornbeams',
+        alt: 'Border under pleached hornbeams replanted with grasses, lavender and salvias beside a brick path and lawn',
+      },
     ],
   },
   {
     id: 'landscaping',
     heading: 'Structures and hard landscaping',
     projects: [
+      {
+        key: 'jw-work-new-turf',
+        title: 'Patching in a section of new turf',
+        alt: 'Freshly laid turf striped in across part of a lawn, with a hedge and shed behind',
+      },
       {
         key: 'jw-g7',
         title: 'Pergola over a paved seating area',

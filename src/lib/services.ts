@@ -27,8 +27,8 @@ export const services: ServiceContent[] = [
       'Garden maintenance in Aylesbury and across Bucks, Beds and Herts. Weekly, fortnightly or a one-off tidy. Lawns, hedges, borders and seasonal work, free quotes.',
     intro:
       'Garden maintenance around Aylesbury, weekly or as a one-off. We keep the lawn cut, the hedges neat and the borders weeded, so you come home to a garden that\'s already done.',
-    image: images['jw-maintenance'],
-    imageAlt: 'Neatly maintained lawn and borders in an Aylesbury garden',
+    image: images['jw-work-lupins-lawn'],
+    imageAlt: 'Large striped lawn beside a border of lupins and salvias in a garden we maintain',
     body: [
       {
         heading: 'How often we come',
@@ -84,12 +84,12 @@ export const services: ServiceContent[] = [
       },
     ],
     gallery: [
+      images['jw-work-penstemon-salvia'],
       images['jw-maint-1'],
       images['jw-maint-2'],
       images['jw-maint-3'],
       images['jw-maint-4'],
       images['jw-g1'],
-      images['jw-g5'],
     ],
   },
   {
@@ -148,7 +148,7 @@ export const services: ServiceContent[] = [
         a: 'Aylesbury, Bierton, Buckingham, Tring, Wing, Haddenham, Leighton Buzzard, Chesham, Amersham and the surrounding parts of Bucks, Beds and Herts.',
       },
     ],
-    gallery: [images['jw-work-20250529_160433'], images['jw-g4'], images['jw-work-20230526_090054']],
+    gallery: [images['jw-work-new-turf'], images['jw-g7'], images['jw-work-20250529_160433'], images['jw-g4'], images['jw-g5'], images['jw-work-20230526_090054']],
   },
   {
     slug: 'garden-design-and-planting',
@@ -160,8 +160,8 @@ export const services: ServiceContent[] = [
       'Garden design and planting in Aylesbury and Buckinghamshire. New borders, colourful planting and full garden makeovers for homeowners, by a trained gardener.',
     intro:
       'New borders, better planting, or a whole new garden. Chosen to suit your soil, how much sun you get, and how much time you want to spend out there.',
-    image: images['jw-g3'],
-    imageAlt: 'Colourful planted border designed and planted by JW Garden Services',
+    image: images['jw-work-kitchen-garden-border'],
+    imageAlt: 'Newly planted and mulched kitchen garden border by JW Garden Services',
     body: [
       {
         heading: 'Right plant, right place',
@@ -207,10 +207,11 @@ export const services: ServiceContent[] = [
       },
     ],
     gallery: [
+      images['jw-work-pleached-border'],
+      images['jw-work-winter-trough'],
       images['jw-design-1'],
       images['jw-design-2'],
       images['jw-g2'],
-      images['jw-g7'],
       images['jw-work-20210721_144520'],
     ],
   },
