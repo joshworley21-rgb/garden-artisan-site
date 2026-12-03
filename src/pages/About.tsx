@@ -11,38 +11,38 @@ const About = () => (
   <>
     <Seo
       title="About Josh | JW Garden Services, Aylesbury"
-      description="Meet Josh Worley, BCA-trained horticulturist based in Bierton, Aylesbury. I look after gardens across Bucks, Beds and Herts—properly, not just a mow and go."
+      description="Josh Worley, BCA-trained gardener in Bierton, just up the road from Aylesbury. Garden maintenance in and around Bucks, Beds and Herts."
       path="/about"
     />
     <PageLayout
       eyebrow="About"
       title="Trained gardener, not a mow and go"
-      intro="I'm Josh. I got into gardening at school, studied horticulture at BCA, and did an apprenticeship with a landscaping firm before starting JW Garden Services in 2017."
+      intro="I'm Josh. I got into gardening young, helping my grandad in his garden, and by the time I left school I knew it was what I wanted to do. I studied horticulture at BCA, then did an apprenticeship before starting JW Garden Services in 2017."
     >
       <section className="section-padding bg-background">
         <div className="container-wide grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div className="space-y-6 font-body text-lg text-muted-foreground leading-relaxed measure">
             <p>
-              Cutting grass and looking after a garden aren't the same job. Anyone can take the
-              top off a hedge. Knowing when it should be cut, and that the roses next to it want
-              pruning in late February—that's what you train for. It shows up the following summer,
-              in how much everything flowers.
+              Cutting the grass and looking after a garden aren't the same job. Anyone can take the
+              top off a hedge. Knowing when to cut it, and that the roses next to it want pruning in
+              late February, is the bit you train for. You see the difference the next summer in how
+              well everything flowers.
             </p>
             <p>
-              I work out of Bierton, so most of the gardens I look after are within ten minutes of
-              home. That keeps you honest. You can't do a rushed job on a garden you drive past
-              every day.
+              I'm based in Bierton, just up the road from Aylesbury, so most of the gardens I look
+              after are within ten minutes of home. I drive past a lot of them most days, so there's
+              no doing a rushed job and hoping nobody notices.
             </p>
             <p>
-              Most people ring because the garden's got away from them a bit. I'll come round, have
-              a look, ask how you actually use the space, and send over a written quote with the
-              costs broken down. No obligation. If a job needs a proper tree surgeon or a
-              landscaper rather than me, I'll say so.
+              Most people get in touch because the garden's got away from them a bit. I'll come and
+              have a look, ask how you actually use it, and send over a written quote with the costs
+              broken down. No obligation. If it's really a job for a tree surgeon or a landscaper,
+              I'll tell you.
             </p>
             <p>
               I'm City &amp; Guilds qualified, a member of The Gardeners Guild, and we carry
-              public liability insurance. I can send the certificates and risk assessments over
-              whenever you need them.
+              public liability insurance. If you need the certificates or risk assessments, just
+              ask and I'll send them over.
             </p>
           </div>
 
