@@ -8,10 +8,10 @@ const aboutImage = images['jw-maint-3'];
 // ones they had before, and the rules underneath stay. The Guild's photographic
 // mark is separate — it lives in the footer, on every page.
 const credentials = [
-  { icon: Award, term: 'Fully Qualified Horticulturist', detail: 'City & Guilds certified expertise' },
-  { icon: Shield, term: 'Professional & Insured', detail: 'Public liability cover, details on request' },
-  { icon: Leaf, term: 'Tailored Solutions', detail: 'Weekly in summer, less often over winter' },
-  { icon: Users, term: 'Gardeners Guild Member', detail: 'Qualified, accredited professional' },
+  { icon: Award, term: 'Qualified Horticulturist', detail: 'City & Guilds, trained at BCA' },
+  { icon: Shield, term: 'Insured', detail: 'Public liability cover, details on request' },
+  { icon: Leaf, term: 'Visits to Suit the Garden', detail: 'Weekly in summer, less often over winter' },
+  { icon: Users, term: 'Gardeners Guild Member', detail: 'Membership details on request' },
 ];
 
 // Every cell sits on the same rules; odd ones pick up the vertical divider once
@@ -35,8 +35,8 @@ const AboutSection = () => {
                 two tells go: "Passionate About" as an opener, and "Flourish",
                 which sits in the same family as "thriving". */}
             <h2 className="font-heading heading-section text-foreground">
-              Helping Outdoor Spaces
-              <span className="block font-normal text-muted-foreground">Come Into Their Own</span>
+              Gardens Kept Tidy
+              <span className="block font-normal text-muted-foreground">All Year Round</span>
             </h2>
           </div>
 
@@ -57,14 +57,14 @@ const AboutSection = () => {
           <div className="lg:col-span-7 lg:col-start-6 lg:row-start-2">
             <div className="space-y-4 sm:space-y-5 font-body text-base sm:text-lg text-muted-foreground leading-relaxed measure">
               <p>
-                Your garden should be somewhere you want to sit and eat outside, not another
-                job on the list. We have been looking after gardens around Aylesbury since
-                2017, and the horticulture is the part we care about most.
+                Most people want a garden they can actually sit out in, not another job on
+                the list. We&rsquo;ve been looking after gardens around Aylesbury since 2017,
+                and the planting and pruning is the bit we enjoy most.
               </p>
               <p>
-                Some gardens want a regular weekly visit and nothing more. Some want
-                redesigning from the ground up. Most sit somewhere between the two, and we
-                will happily offer our advice as needed to make your garden come to life!
+                Some gardens just need a weekly visit. Some want redesigning from scratch.
+                Most are somewhere in between. Either way, I&rsquo;ll come and have a look and
+                tell you what I&rsquo;d do.
               </p>
             </div>
 

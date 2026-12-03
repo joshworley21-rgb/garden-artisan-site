@@ -118,7 +118,7 @@ const Footer = () => {
                 className="h-14 w-auto self-start object-contain bg-background rounded-sm p-1 transition-transform group-hover:scale-[1.03] motion-reduce:transform-none"
               />
               <span className="font-body text-sm text-background/70 group-hover:text-hero-accent transition-colors">
-                Proud to follow The Gardeners Guild standards for professional gardening
+                Members of The Gardeners Guild
               </span>
             </a>
           </div>

@@ -30,12 +30,12 @@ export const areas: AreaContent[] = [
     seoDescription:
       'Gardener near you in Aylesbury: weekly garden maintenance, landscaping and planting across Aylesbury and HP19 to HP22. Free quotes.',
     intro:
-      'Looking for a gardener near you in Aylesbury? We are based in Bierton, two miles from the town centre, so Aylesbury is where we work most. Weekly maintenance, patios, fencing and planting.',
+      'Looking for a gardener near you in Aylesbury? We\'re based in Bierton, two miles from the town centre, so Aylesbury is where we work most. Weekly maintenance, patios, fencing and planting.',
     image: images['jw-maint-1'],
     imageAlt: 'Freshly striped lawn in an Aylesbury garden maintained by JW Garden Services',
     body: [
       {
-        heading: 'We are minutes away',
+        heading: 'We\'re minutes away',
         paragraphs: [
           'We\'ve looked after Aylesbury gardens since 2017. Being based in Bierton on the edge of town means we can be with you in a few minutes, which is why most of our weekly customers are in Aylesbury itself. Fairford Leys, Watermead, Berryfields, Quarrendon, Elmhurst, Walton Court and Stoke Mandeville.',
           'Being five minutes away means we can keep the same day every week, drop in for an extra visit before a party or a viewing, and turn up in the same van with the same face rather than sending whoever happens to be free.',
@@ -62,19 +62,19 @@ export const areas: AreaContent[] = [
     faqs: [
       {
         q: 'Are you the closest gardener to me in Aylesbury?',
-        a: 'If you are in Aylesbury or one of the estates around it, we are probably one of the closest gardeners to you. Our base is in Bierton, on the northern edge of town. Send us your postcode and we will confirm.',
+        a: 'If you\'re in Aylesbury or one of the estates around it, we\'re probably one of the closest gardeners to you. Our base is in Bierton, on the northern edge of town. Send us your postcode and we\'ll confirm.',
       },
       {
         q: 'How much does a gardener cost in Aylesbury?',
-        a: 'It depends on the size of the garden and how often you want us. Most regular customers here are weekly or fortnightly through the growing season, and we quote a fixed price per visit so there are no surprises. Quotes are free, and if fortnightly would do we will say so.',
+        a: 'It depends on the size of the garden and how often you want us. Most regular customers here are weekly or fortnightly through the growing season, and we quote a fixed price per visit so there are no surprises. Quotes are free, and if fortnightly would do we\'ll say so.',
       },
       {
         q: 'Do you cover the new estates like Berryfields and Kingsbrook?',
-        a: 'Yes, both regularly. New build gardens usually need lawn treatment and the soil improving early on, and we will tell you what makes the biggest difference first.',
+        a: 'Yes, both regularly. New build gardens usually need lawn treatment and the soil improving early on, and we\'ll tell you what makes the biggest difference first.',
       },
       {
         q: 'Can you do a one-off tidy rather than a regular visit?',
-        a: 'Yes. Plenty of jobs start as a one off clearance or a tidy before selling, and there is no obligation to book anything regular afterwards.',
+        a: 'Yes. Plenty of jobs start as a one off clearance or a tidy before selling, and there\'s no obligation to book anything regular afterwards.',
       },
     ],
     gallery: [images['jw-maint-2'], images['jw-g1'], images['jw-g5']],
@@ -86,9 +86,9 @@ export const areas: AreaContent[] = [
     eyebrow: 'Our home village',
       seoTitle: 'Gardeners in Bierton | JW Garden Services',
     seoDescription:
-      'Based in Bierton, so we are your nearest gardener for weekly maintenance, hedge cutting, patios and planting in Bierton and Broughton. Free quotes.',
+      'Based in Bierton, so we\'re your nearest gardener for weekly maintenance, hedge cutting, patios and planting in Bierton and Broughton. Free quotes.',
     intro:
-      'Bierton is home. We are based in the village, so if you are looking for a gardener near you in Bierton we are round the corner. Weekly maintenance, hedge cutting, borders and landscaping.',
+      'Bierton is home. We\'re based in the village, so if you\'re looking for a gardener near you in Bierton we\'re round the corner. Weekly maintenance, hedge cutting, borders and landscaping.',
     image: images['jw-g4'],
     imageAlt: 'Village garden in Bierton with neat lawn and planted borders',
     body: [
@@ -115,7 +115,7 @@ export const areas: AreaContent[] = [
     ],
     nearby: ['Aylesbury', 'Wing', 'Stone', 'Wendover'],
     postcodes: 'HP22',
-    travelTime: 'We are in the village, so same day visits are possible',
+    travelTime: 'We\'re in the village, so same day visits are possible',
     distanceMiles: 0,
     faqs: [
       {
@@ -127,8 +127,8 @@ export const areas: AreaContent[] = [
         a: 'Regularly. Native hedges, laurel, conifer and mixed boundaries. We work outside the bird nesting season wherever we can.',
       },
       {
-        q: 'Can you look after a garden while we are away?',
-        a: 'Yes. For village customers we are happy to keep an eye on things, water the pots and keep the garden presentable while you are on holiday.',
+        q: 'Can you look after a garden while we\'re away?',
+        a: 'Yes. For village customers we\'re happy to keep an eye on things, water the pots and keep the garden presentable while you\'re on holiday.',
       },
     ],
     gallery: [images['jw-g6'], images['jw-g7'], images['jw-g9']],
@@ -211,7 +211,7 @@ export const areas: AreaContent[] = [
         heading: 'Hedges, trees and the wilder edges',
         paragraphs: [
           'Hedge cutting is the other big job around Wing, Cublington and Stewkley. Mixed native hedges, hawthorn, laurel and conifer, plus the boundaries between gardens and open fields. We cut them on a sensible annual cycle and keep them dense at the base.',
-          'We are also happy to leave part of a bigger garden less manicured. A mown path through longer grass, bulbs left to die back and a wilder corner for wildlife looks right in a village garden, and it is less work to keep.',
+          'We\'re also happy to leave part of a bigger garden less manicured. A mown path through longer grass, bulbs left to die back and a wilder corner for wildlife looks right in a village garden, and it\'s less work to keep.',
         ],
       },
     ],
@@ -227,7 +227,7 @@ export const areas: AreaContent[] = [
     faqs: [
       {
         q: 'Do you take on large village gardens?',
-        a: 'Yes. Large lawns, long hedges and paddock edges are normal for us round Wing. We will walk the garden with you and quote a fixed price per visit based on what it actually needs.',
+        a: 'Yes. Large lawns, long hedges and paddock edges are normal for us round Wing. We\'ll walk the garden with you and quote a fixed price per visit based on what it actually needs.',
       },
       {
         q: 'How often do hedges need cutting?',
@@ -249,7 +249,7 @@ export const areas: AreaContent[] = [
     seoDescription:
       'Gardener near you in Stone, Bishopstone and Hartwell: weekly garden maintenance, hedge cutting, lawn care and planting. Free quotes.',
     intro:
-      'Stone is a few minutes down the A418 from our Bierton base, so it is one of the villages we visit most. Weekly and fortnightly maintenance, hedges, borders and small landscaping jobs.',
+      'Stone is a few minutes down the A418 from our Bierton base, so it\'s one of the villages we visit most. Weekly and fortnightly maintenance, hedges, borders and small landscaping jobs.',
     image: images['jw-g5'],
     imageAlt: 'Neat village lawn and borders in Stone near Aylesbury',
     body: [
@@ -280,7 +280,7 @@ export const areas: AreaContent[] = [
     faqs: [
       {
         q: 'Do you cover Bishopstone and Hartwell too?',
-        a: 'Yes. They are on the same round as Stone, so there is no extra travel charge and we can usually offer the same visit day.',
+        a: 'Yes. They\'re on the same round as Stone, so there\'s no extra travel charge and we can usually offer the same visit day.',
       },
       {
         q: 'My lawn is waterlogged every winter. Can you help?',
@@ -309,14 +309,14 @@ export const areas: AreaContent[] = [
       {
         heading: 'Country gardens with a bit of formality',
         paragraphs: [
-          'Waddesdon gardens often have a formal side. Clipped hedging, a lawn with real shape to it, roses and structured borders. That style only looks right when it is cut regularly and cut straight, which is what a fixed weekly visit is for.',
-          'We keep the edges crisp, the hedges square and the borders weeded through the season, so the garden looks intentional rather than like it is catching up after a growth spurt.',
+          'Waddesdon gardens often have a formal side. Clipped hedging, a lawn with real shape to it, roses and structured borders. That style only looks right when it\'s cut regularly and cut straight, which is what a fixed weekly visit is for.',
+          'We keep the edges crisp, the hedges square and the borders weeded through the season, so the garden looks intentional rather than like it\'s catching up after a growth spurt.',
         ],
       },
       {
         heading: 'Walls, gravel and long boundaries',
         paragraphs: [
-          'Stone walls, gravel drives and long roadside hedges are common here, and all three need work most town gardens do not. Wall borders planted to soften the stone, gravel kept clear of weeds, and hedges cut on a proper annual cycle.',
+          'Stone walls, gravel drives and long roadside hedges are common here, and all three need work most town gardens don\'t. Wall borders planted to soften the stone, gravel kept clear of weeds, and hedges cut on a proper annual cycle.',
           'We take on the bigger jobs around Waddesdon, Quainton and Whitchurch as well. New paths, patios, planting schemes, and full clearances of gardens that have got ahead of their owners.',
         ],
       },
@@ -388,11 +388,11 @@ export const areas: AreaContent[] = [
     faqs: [
       {
         q: 'Do you cover Cuddington and Long Crendon as well?',
-        a: 'Yes. They are on the same round as Haddenham, so you get the same fixed visit day and the same pricing.',
+        a: 'Yes. They\'re on the same round as Haddenham, so you get the same fixed visit day and the same pricing.',
       },
       {
         q: 'Will you prune old fruit trees?',
-        a: 'We will. Apple and pear trees in the older gardens here are usually worth restoring rather than replacing. We prune in winter and bring the shape and the cropping back gradually.',
+        a: 'We\'ll. Apple and pear trees in the older gardens here are usually worth restoring rather than replacing. We prune in winter and bring the shape and the cropping back gradually.',
       },
       {
         q: 'Can you keep a garden tidy while we rent the house out?',
@@ -464,7 +464,7 @@ export const areas: AreaContent[] = [
     seoDescription:
       'Local gardener for Leighton Buzzard and Linslade: weekly garden maintenance, lawn care, hedge cutting, patios and planting. Free quotes.',
     intro:
-      'Leighton Buzzard and Linslade are a straight run from us through Wing, so they are part of our regular round. Weekly and fortnightly maintenance, hedge cutting and landscaping.',
+      'Leighton Buzzard and Linslade are a straight run from us through Wing, so they\'re part of our regular round. Weekly and fortnightly maintenance, hedge cutting and landscaping.',
     image: images['jw-maint-2'],
     imageAlt: 'Well-kept lawn and borders in a Leighton Buzzard garden',
     body: [
@@ -495,7 +495,7 @@ export const areas: AreaContent[] = [
     faqs: [
       {
         q: 'Do you cover Bedfordshire?',
-        a: 'Yes. Leighton Buzzard and Linslade are on our regular round via Wing, and there is no extra travel charge.',
+        a: 'Yes. Leighton Buzzard and Linslade are on our regular round via Wing, and there\'s no extra travel charge.',
       },
       {
         q: 'My lawn goes brown every summer. What helps?',
@@ -525,7 +525,7 @@ export const areas: AreaContent[] = [
         heading: 'Woodland edges and dry shade',
         paragraphs: [
           'Almost every garden round Great Missenden and Prestwood has trees on or over a boundary. That gives you dry shade, roots competing for water, and a constant supply of leaves. Between them those three things defeat a standard mow and go service.',
-          'We work with it instead. Shade tolerant grass mixes and a higher cut where lawn matters, ground cover planting where it never will, and proper leaf clearance in autumn so the lawn is not smothered all winter.',
+          'We work with it instead. Shade tolerant grass mixes and a higher cut where lawn matters, ground cover planting where it never will, and proper leaf clearance in autumn so the lawn isn\'t smothered all winter.',
         ],
       },
       {
@@ -594,7 +594,7 @@ export const areas: AreaContent[] = [
       'Around 30 minutes from our Bierton base',
       'Covers Chesham, Chesham Bois, Ashley Green and Hyde Heath',
       'Set up for steep gardens, banks and terracing',
-      'Set up for tall hedges most ladders will not reach',
+      'Set up for tall hedges most ladders won\'t reach',
     ],
     nearby: ['Amersham', 'Great Missenden', 'Wendover', 'Tring'],
     postcodes: 'HP5',
@@ -607,7 +607,7 @@ export const areas: AreaContent[] = [
       },
       {
         q: 'Can you cut a very tall hedge?',
-        a: 'We cut most domestic hedges including tall laurel and conifer. If a hedge needs proper tree work we will tell you straight.',
+        a: 'We cut most domestic hedges including tall laurel and conifer. If a hedge needs proper tree work we\'ll tell you straight.',
       },
       {
         q: 'Is there a minimum visit for Chesham?',
@@ -661,7 +661,7 @@ export const areas: AreaContent[] = [
       },
       {
         q: 'Do you take on regular weekly visits in Amersham?',
-        a: 'We do, though because it is a longer run we prefer to group Amersham and Chesham customers on the same day. Ask us which day we are in the area.',
+        a: 'We do, though because it\'s a longer run we prefer to group Amersham and Chesham customers on the same day. Ask us which day we\'re in the area.',
       },
     ],
     gallery: [images['jw-g4'], images['jw-maint-1'], images['jw-g8']],

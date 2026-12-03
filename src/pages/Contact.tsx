@@ -6,7 +6,7 @@ const Contact = () => (
   <>
     <Seo
       title="Contact JW Garden Services | Free Garden Quote"
-      description="Get a free, no-obligation quote for garden maintenance or landscaping in Aylesbury and surrounding villages. Send an enquiry and we will reply quickly."
+      description="Get a free, no-obligation quote for garden maintenance or landscaping in Aylesbury and surrounding villages. Send an enquiry and we'll get back to you."
       path="/contact"
     />
     <PageLayout
