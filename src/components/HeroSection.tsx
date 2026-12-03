@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import '@fontsource/fraunces/500.css';
 import {
   heroPoster,
   heroPosterFallback,
@@ -164,27 +164,26 @@ const HeroSection = () => {
 
       <div className="relative z-10 order-1 container-wide flex lg:h-full lg:items-center pt-[calc(var(--header-h)+1.75rem)] pb-8 sm:pt-[calc(var(--header-h)+2.5rem)] lg:py-0">
         <div className="max-w-[34rem] animate-fade-up">
-          <p className="font-body text-sm sm:text-[0.95rem] text-hero-ink/65 mb-4 sm:mb-5">
+          <p className="font-body text-sm sm:text-[0.95rem] text-muted-foreground mb-4 sm:mb-5">
             Gardeners in Aylesbury &middot; since 2017
           </p>
 
-          <h1 className="font-hero-serif text-hero-green text-[2.6rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem] xl:text-[4rem] tracking-[-0.01em] mb-6">
+          <h1 className="font-heading heading-hero text-foreground mb-6">
             Enjoy your garden again, without the work
           </h1>
 
-          <p className="font-body text-hero-ink/80 text-[1.0625rem] sm:text-lg leading-relaxed mb-8 sm:mb-10 max-w-[30rem]">
+          <p className="font-body text-foreground/80 text-[1.0625rem] sm:text-lg leading-relaxed mb-8 sm:mb-10 max-w-[30rem]">
             We look after gardens across Aylesbury, Bierton and the surrounding villages,
             and grounds for schools, offices and care homes. Fully qualified, fully insured,
             and always a free written quote.
           </p>
 
-          <Link
-            to="/contact"
-            className="group inline-flex items-center gap-3 rounded-full bg-hero-terracotta px-7 py-4 font-body text-[0.95rem] sm:text-base font-medium text-white shadow-sm transition-colors hover:bg-hero-terracotta/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-hero-terracotta focus-visible:ring-offset-2"
-          >
-            Tell us about your garden
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-          </Link>
+          <Button variant="hero" size="xl" asChild>
+            <Link to="/contact" className="group gap-3">
+              Tell us about your garden
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+          </Button>
         </div>
       </div>
     </section>
