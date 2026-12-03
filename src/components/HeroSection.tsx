@@ -164,6 +164,10 @@ const HeroSection = () => {
 
       <div className="relative z-10 order-1 container-wide flex lg:h-full lg:items-center pt-[calc(var(--header-h)+1.75rem)] pb-8 sm:pt-[calc(var(--header-h)+2.5rem)] lg:py-0">
         <div className="max-w-[34rem] animate-fade-up">
+          <p className="font-body text-sm sm:text-[0.95rem] text-hero-ink/65 mb-4 sm:mb-5">
+            Gardeners in Aylesbury &middot; since 2017
+          </p>
+
           <h1 className="font-hero-serif text-hero-green text-[2.6rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem] xl:text-[4rem] tracking-[-0.01em] mb-6">
             Enjoy your garden again, without the work
           </h1>
