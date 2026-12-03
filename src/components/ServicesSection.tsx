@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { services } from '@/lib/services';
 
 // The four services do not carry equal weight — maintenance and landscaping are
@@ -58,9 +59,10 @@ const ServicesSection = () => {
                 </p>
                 <Link
                   to={`/services/${service.slug}`}
-                  className="mt-6 inline-flex items-center font-body text-sm text-primary"
+                  className="mt-6 inline-flex items-center gap-2 font-body text-sm font-medium text-primary"
                 >
                   <span className="cta-move">Find out more</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none" aria-hidden="true" />
                   <span className="absolute inset-0" aria-hidden="true" />
                   <span className="sr-only"> about {service.navLabel.toLowerCase()}</span>
                 </Link>

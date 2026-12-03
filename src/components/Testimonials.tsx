@@ -63,30 +63,55 @@ const Testimonials = () => {
               What customers say
             </h2>
             <p className="lg:col-span-5 font-body text-muted-foreground leading-relaxed">
-              Rated {average.toFixed(1)} out of 5 from {reviews.length}{' '}
-              {reviews.length === 1 ? 'review' : 'reviews'}.
+              {reviews.length >= 3
+                ? `Rated ${average.toFixed(1)} out of 5 from ${reviews.length} Google reviews.`
+                : 'From our Google reviews.'}
             </p>
           </div>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {reviews.map((r, i) => (
-            <figure
-              key={`${r.author}-${i}`}
-              className="flex flex-col rounded-lg border border-border/60 bg-card p-6 shadow-soft"
-            >
-              <Stars rating={r.rating} />
-              <blockquote className="mt-4 flex-1 font-body text-muted-foreground leading-relaxed">
-                &ldquo;{r.body}&rdquo;
-              </blockquote>
-              <figcaption className="mt-4 font-body text-sm text-foreground">
-                {r.author}
-                <span className="text-muted-foreground"> &middot; {r.source}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-
+        {/* With only one or two reviews, a row of cards looks empty, so they're
+            shown as large pull quotes instead. From three up, it's a grid. */}
+        {reviews.length < 3 ? (
+          <div className="space-y-12">
+            {reviews.map((r, i) => (
+              <figure key={`${r.author}-${i}`} className="max-w-4xl">
+                <span
+                  aria-hidden="true"
+                  className="block font-heading text-[5rem] sm:text-[6.5rem] leading-[0.55] h-10 sm:h-12 text-primary/20 select-none"
+                >
+                  &ldquo;
+                </span>
+                <Stars rating={r.rating} />
+                <blockquote className="relative mt-5 font-heading text-2xl sm:text-3xl lg:text-[2.1rem] leading-snug text-foreground">
+                  {r.body}
+                </blockquote>
+                <figcaption className="mt-6 font-body text-base text-foreground">
+                  {r.author}
+                  <span className="text-muted-foreground"> &middot; {r.source}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {reviews.map((r, i) => (
+              <figure
+                key={`${r.author}-${i}`}
+                className="flex flex-col rounded-lg border border-border/60 bg-card p-6 shadow-soft"
+              >
+                <Stars rating={r.rating} />
+                <blockquote className="mt-4 flex-1 font-body text-muted-foreground leading-relaxed">
+                  &ldquo;{r.body}&rdquo;
+                </blockquote>
+                <figcaption className="mt-4 font-body text-sm text-foreground">
+                  {r.author}
+                  <span className="text-muted-foreground"> &middot; {r.source}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
         <div className="mt-10">
           <a
             href={reviewProfileUrl}

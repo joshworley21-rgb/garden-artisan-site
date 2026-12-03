@@ -1,0 +1,32 @@
+# When a merge to main adds a new post to src/lib/posts.json, send it to Make,
+# which publishes it to the Google Business Profile.
+# Merging the weekly SEO pull request is the approval step.
+#
+# Needs the repo secret MAKE_POST_WEBHOOK_URL (the "Custom webhook" URL from the
+# Make scenario). Without it, this does nothing.
+name: Google post
+
+on:
+  push:
+    branches: [main]
+    paths: [src/lib/posts.json]
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Send new posts to Make
+        env:
+          MAKE_POST_WEBHOOK_URL: ${{ secrets.MAKE_POST_WEBHOOK_URL }}
+          BEFORE: ${{ github.event.before }}
+        run: node scripts/send-new-posts.mjs "$BEFORE"

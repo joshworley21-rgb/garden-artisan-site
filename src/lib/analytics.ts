@@ -98,10 +98,20 @@ export const trackEnquirySubmitted = (sourcePage: string) => {
   }
 };
 
+/** Postcode checker used ("Do we cover you?"). No postcode is sent to Google. */
+export const trackPostcodeCheck = (covered: boolean) => {
+  if (!initialised) return;
+  gtag('event', 'postcode_check', { covered });
+};
+
 /** One delegated listener covers every tel: link on every page. */
 const listenForPhoneClicks = () => {
   document.addEventListener('click', (event) => {
     const target = event.target as HTMLElement | null;
+    if (target?.closest?.('a[href^="https://wa.me/"]')) {
+      gtag('event', 'contact', { method: 'whatsapp' });
+      return;
+    }
     if (!target?.closest?.('a[href^="tel:"]')) return;
 
     gtag('event', 'contact', { method: 'phone' });
