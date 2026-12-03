@@ -1,0 +1,70 @@
+# Builds every open pull request and publishes it to the `preview` branch,
+# which Hostinger serves at https://preview.jw-gardenservices.co.uk.
+# The latest PR to be opened or updated is the one on the preview site.
+#
+# The preview is the PR merged into main, so it shows exactly what the live
+# site would look like after tapping Merge. It's set to noindex and redirects
+# to itself, never to the live site.
+name: Preview
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Branch to preview
+        required: true
+        default: main
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    # Only PRs from this repo; a fork's PR can't push to our branches anyway.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.ref || '' }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:deploy
+
+      - name: Make the build safe for the preview host
+        env:
+          PREVIEW_LABEL: ${{ github.event_name == 'pull_request' && format('Preview of PR #{0}', github.event.pull_request.number) || format('Preview of {0}', inputs.ref) }}
+        run: node scripts/prepare-preview.mjs
+
+      - name: Publish to preview branch
+        env:
+          DEPLOY_BRANCH: preview
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: node scripts/publish-deploy.mjs
+
+      - name: Comment the preview link on the PR
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} \
+            --body "Preview is up: https://preview.jw-gardenservices.co.uk (give Hostinger a minute or two to pick it up)."

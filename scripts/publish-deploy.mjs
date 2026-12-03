@@ -13,7 +13,9 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
-const indexFile = path.join(root, '.git', 'deploy.index');
+// DEPLOY_BRANCH=preview publishes to the preview branch instead (see .github/workflows/preview.yml).
+const branch = process.env.DEPLOY_BRANCH || 'deploy';
+const indexFile = path.join(root, '.git', `${branch}.index`);
 const git = (args, env) =>
   execFileSync('git', args, { cwd: root, encoding: 'utf8', env: { ...process.env, ...env } }).trim();
 
@@ -38,10 +40,10 @@ git(['--work-tree', dist, 'add', '-A', '-f', '.'], env);
 const tree = git(['write-tree'], env);
 const source = git(['rev-parse', '--short', 'HEAD']);
 const commit = git(['commit-tree', tree, '-m', `Built site from ${source}`]);
-git(['branch', '-f', 'deploy', commit]);
-console.log(`deploy → ${commit.slice(0, 9)} (built from ${source})`);
+git(['branch', '-f', branch, commit]);
+console.log(`${branch} → ${commit.slice(0, 9)} (built from ${source})`);
 
 if (!process.argv.includes('--no-push')) {
-  console.log(git(['push', '-f', 'origin', 'deploy']));
+  console.log(git(['push', '-f', 'origin', branch]));
   console.log('pushed; Hostinger pulls it on the next deploy or webhook fire.');
 }
