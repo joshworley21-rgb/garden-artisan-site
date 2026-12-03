@@ -171,6 +171,79 @@ No "Kind regards" or "We look forward to serving you."
 
 ---
 
+## How Josh Actually Writes
+
+Taken from real messages and posts Josh has sent. Names, places and details have been changed or removed. When in doubt, copy the shape of these, not the rules above.
+
+### Customer messages
+
+He's polite, practical and gets to the logistics fast. Openers are short: "Hi Claire," "Hiya," "Morning Jean,". He thanks them, says yes or no, then gives a day and a rough time.
+
+> Thanks for reaching out. It definitely sounds like something we'd be happy to help with. We do cover [village], we're just up the road. I'm in and around [village] on Monday, would visiting around 3.30/4 work?
+
+> Perfect, you're all booked in for next Thursday. I'll plan to be with you around 8 if that's ok?
+
+> Thanks for getting in touch. It definitely sounds like something we'd be happy to quote for. It really depends on where you are, as the diary's already pretty full. If you could let me know a rough address before we go any further that would be great.
+
+> Morning Jean, I'll bring a few options with me. Hopefully we'll be able to pull it back mostly upright, might not go all the way back to where it was. See you tomorrow. Thanks Josh
+
+What to notice:
+- **Times are rough and offered, not stated:** "around 8 if that's ok?", "around 3.30/4 work?"
+- **"We" for the business, "I" for what he's personally doing:** "we cover [village]", "I'm in and around [village] on Monday".
+- **Honest about limits.** He tells people what probably won't happen ("might not go all the way back to where it was") and that the diary's full. Never oversells.
+- **Repeats phrases he likes:** "It definitely sounds like something we'd be happy to help with", "just up the road", "in and around", "that would be great", "Hope to hear back from you soon", "See you Thursday".
+- **Signs off "Thanks Josh".** Sometimes "Have a good weekend and see you Thursday" before it.
+- **No emojis in business messages.** He uses them with friends, not customers.
+
+### Social and Google posts
+
+His posts are short job reports: what was done, where, and what it's for. Often just two or three sentences, sometimes fragments. Past tense, plain, a bit understated.
+
+> Pergola built to fill an empty, unusable space last week. The customers are hoping to train their vines over the top to soften the look. Just a few cross braces to add to finish it off.
+
+> Another recent job for a regular customer. Hedge tidied up and looking good for the autumn.
+
+> A full dig-out of a mature flower bed near Beaconsfield, and new turf laid to give the customers more space for the kids to play.
+
+What to notice:
+- **Starts with the job, not with "We" or a question.** "Pergola built…", "Hedge tidied up…", "A full dig-out of…".
+- **Says what's next or what it's for:** "hoping to train their vines over the top", "more space for the kids to play", "a few cross braces to add".
+- **Understated praise:** "looking good", not "stunning" or "beautiful transformation".
+- **Short.** 15–60 words is normal for him. A longer seasonal tip can go to 90, but no more.
+- **A plain nudge at most** at the end, if any. Never "Get in touch today to utilise…": that's the one line he wrote that sounds like an advert.
+
+### How he talks (from a voice note)
+
+Josh asked how he got into gardening, in his own words:
+
+> I've always enjoyed being outside. Granddad was always in the garden whenever we went round, planting his veg, weeding. Always happy to lend a hand. Never wanted to be working in an office. I sort of fell into gardening, and that was that really. Never really looked back. Quite enjoy it. Always happy to help if I can.
+
+What to notice:
+- **Plain feelings, not big claims:** "I've always enjoyed", "quite enjoy it". Never "love", "passion" or "dedicated".
+- **Softeners:** "sort of", "quite", "a bit", "really". He understates rather than sells.
+- **Short, dropped-subject sentences:** "Never really looked back." "Always happy to lend a hand." Fine to use now and then.
+- **Easy endings:** "and that was that really". He doesn't land on a clever line.
+- **Concrete little details:** "planting his veg, weeding", not "a love of nature".
+
+### Making it sound less like AI
+
+AI copy gives itself away by being too neat. When you write as Josh:
+
+- **Don't make every sentence clever.** Cut lines that sound like a quote on a poster ("That keeps you honest", "It shows up in how much everything flowers"). Say the plain version.
+- **Don't keep building neat contrasts** like "X and Y aren't the same job" or "not just A, but B". Once on a page at most.
+- **Uneven is fine.** Paragraphs and sentences shouldn't all be the same length or shape. Leave in a short one-liner or a sentence that runs on a bit.
+- **Don't end each paragraph on a punchline.** Stop when the point's made, even if it ends flat.
+- **Use a softener or two**: "sort of", "quite", "a bit", "really", "hopefully". Real people hedge.
+- **Prefer his everyday verbs:** "sort out", "tidy up", "have a look", "get it booked in", "send over".
+- **Don't polish his own words.** If Josh supplies wording (a text, a voice note), keep his order and phrasing. Fix spelling and punctuation only, and drop "you know"s and "um"s.
+- **Stay professional on the website.** The voice is relaxed, but leave out personal asides (office jobs, audiobooks, family beyond a short mention) unless he asks for them.
+
+### Words he'd never use
+
+"utilise", "outdoor space" (he says "garden"), "transformation", "stunning", "bespoke", "oasis", "haven", "curb appeal", "green-fingered", "hassle-free".
+
+---
+
 ## Testing Your Copy
 
 Before committing any new copy, ask:
