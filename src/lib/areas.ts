@@ -76,6 +76,10 @@ export const areas: AreaContent[] = [
         q: 'Can you do a one-off tidy rather than a regular visit?',
         a: 'Yes. Plenty of jobs start as a one off clearance or a tidy before selling, and there\'s no obligation to book anything regular afterwards.',
       },
+      {
+        q: 'Do you look after commercial grounds in Aylesbury?',
+        a: 'Yes. As well as private gardens we look after grounds for schools, offices and care homes in and around Aylesbury, on a regular schedule that suits the site.',
+      },
     ],
     gallery: [images['jw-maint-2'], images['jw-g1'], images['jw-g5']],
   },
