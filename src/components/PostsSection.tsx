@@ -10,7 +10,7 @@ const PostsSection = () => {
   if (latest.length === 0) return null;
 
   return (
-    <section id="latest" className="section-padding bg-background border-t border-border">
+    <section id="latest" className="section-padding bg-[hsl(60_29%_95%)] border-t border-border">
       <div className="container-wide">
         <div className="mb-10 lg:mb-14">
           <p className="kicker font-body mb-6">Latest</p>
@@ -26,7 +26,7 @@ const PostsSection = () => {
 
         <ul className={`grid gap-6 ${latest.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
           {latest.map((post, i) => (
-            <li key={i} className="flex flex-col border-t-2 border-primary/70 pt-5">
+            <li key={i} className="flex flex-col rounded-xl border border-border/70 border-t-4 border-t-primary bg-card p-6 lg:p-7">
               {post.date && (
                 <time dateTime={post.date} className="font-body text-xs uppercase tracking-[0.08em] text-muted-foreground mb-3">
                   {formatDate(post.date)}
