@@ -26,7 +26,7 @@ export const areas: AreaContent[] = [
     town: 'Aylesbury',
     h1: 'Gardeners in Aylesbury',
     eyebrow: 'Local to Aylesbury',
-      seoTitle: 'Gardeners in Aylesbury | JW Garden Services',
+      seoTitle: 'Gardeners in Aylesbury | Weekly Garden Maintenance | JW Garden Services',
     seoDescription:
       'Gardener near you in Aylesbury: weekly garden maintenance, landscaping and planting across Aylesbury and HP19 to HP22. Free quotes.',
     intro:
@@ -47,6 +47,14 @@ export const areas: AreaContent[] = [
           'A lot of Aylesbury homes are newer builds over on Berryfields and Kingsbrook, where the garden starts as flat turf laid over clay the builders have driven all over. Those lawns need feeding and aerating to thicken up, and the borders need the soil improving before planting\'s worth doing. We do both.',
           'Nearer the centre, the older streets around Walton and Bedgrove have long narrow gardens with mature hedges, established shrubs and fruit trees. Most of that wants pruning at the right time of year rather than replacing.',
           'Either way the aim\'s the same. A garden that always looks presentable, without you spending your weekend on it.',
+        ],
+      },
+      {
+        heading: 'Garden maintenance in Aylesbury, through the year',
+        paragraphs: [
+          'From around March to October most of our Aylesbury customers have us weekly or fortnightly. The lawn gets cut and edged, the borders weeded, and whatever else is due that month gets done on the same visit. Hedges in late June and again in early September, roses in late February.',
+          'Over winter it drops to a lighter schedule. Pruning, leaf clearing and a general tidy so the garden doesn\'t look forgotten until spring.',
+          'If you\'re thinking about getting someone in for next year, it\'s worth getting in touch early. The diary does fill up once the grass gets going.',
         ],
       },
     ],
@@ -464,9 +472,9 @@ export const areas: AreaContent[] = [
     town: 'Leighton Buzzard',
     h1: 'Gardeners in Leighton Buzzard',
     eyebrow: 'Leighton Buzzard & Linslade',
-      seoTitle: 'Gardeners in Leighton Buzzard | JW Garden Services',
+      seoTitle: 'Gardeners & Garden Services in Leighton Buzzard | JW Garden Services',
     seoDescription:
-      'Local gardener for Leighton Buzzard and Linslade: weekly garden maintenance, lawn care, hedge cutting, patios and planting. Free quotes.',
+      'Garden services in Leighton Buzzard and Linslade: weekly garden maintenance, lawn care, hedge cutting, patios and planting. Free quotes.',
     intro:
       'Leighton Buzzard and Linslade are a straight run from us through Wing, so they\'re part of our regular round. Weekly and fortnightly maintenance, hedge cutting and landscaping.',
     image: images['jw-maint-2'],

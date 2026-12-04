@@ -220,9 +220,9 @@ export const services: ServiceContent[] = [
     navLabel: 'Commercial Maintenance',
     h1: 'Commercial Grounds Maintenance in Buckinghamshire',
     eyebrow: 'For businesses',
-      seoTitle: 'Commercial Grounds Maintenance Aylesbury | JW Garden Services',
+      seoTitle: 'Commercial Grounds Maintenance Buckinghamshire | JW Garden Services',
     seoDescription:
-      'Commercial grounds maintenance in Aylesbury and Buckinghamshire for offices, schools, pubs and managed properties. Flexible contracts, reliable visits.',
+      'Grounds maintenance across Buckinghamshire for offices, schools, care homes and managed sites. Based near Aylesbury. Fixed schedule, monthly invoice, and you deal with me.',
     intro:
       'Grounds maintenance for offices, schools, pubs, care homes and managed properties around Aylesbury and Buckinghamshire, on a plan that fits your budget.',
     image: images['jw-commercial'],
@@ -265,6 +265,10 @@ export const services: ServiceContent[] = [
       {
         q: 'Can you work outside business hours?',
         a: 'Yes. Early starts and out of hours visits are normal for sites where working in the day would get in the way.',
+      },
+      {
+        q: 'Which parts of Buckinghamshire do you cover?',
+        a: 'Mostly in and around Aylesbury, out to Wendover, Haddenham, Wing, Amersham and Chesham, plus Tring and Leighton Buzzard just over the border. We\'re based in Bierton, so the closer a site is to Aylesbury, the easier it is to fit in early starts.',
       },
       {
         q: 'What size of site do you take on?',
