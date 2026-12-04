@@ -101,6 +101,17 @@ const ServiceDetail = () => {
                   </div>
                 </div>
               ))}
+              <p className="font-body text-lg text-muted-foreground leading-relaxed">
+                Most of what we do is in and around Aylesbury, just up the road from our base in
+                Bierton. There&rsquo;s more on that on our{' '}
+                <Link
+                  to="/gardeners-in-aylesbury"
+                  className="text-primary underline underline-offset-4"
+                >
+                  gardeners in Aylesbury
+                </Link>{' '}
+                page.
+              </p>
             </div>
 
             <div className="lg:sticky lg:top-28 space-y-8">
