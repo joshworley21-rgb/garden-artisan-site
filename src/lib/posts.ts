@@ -15,6 +15,8 @@
  * resizes to 1200px). Google only takes JPG or PNG for post photos, so use
  * that script rather than pointing at one of the site's .webp files.
  * `imageAlt` describes the photo. Only ever use Josh's own photos of the job.
+ * The weekly SEO task must NOT add `image` itself or reuse a site photo: only
+ * attach a photo Josh has sent for that specific job. No photo → text-only post.
  */
 import data from './posts.json';
 
