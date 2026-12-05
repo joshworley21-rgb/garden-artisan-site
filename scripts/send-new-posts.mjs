@@ -51,6 +51,9 @@ for (const post of fresh) {
     // Full URL of a JPG on the live site, or null for a text-only post.
     // Make maps this into the Google post's photo.
     image_url: null,
+    // Same photo in the shape Google's API wants, so Make can map the whole
+    // array into the post's Media field. Empty = text-only post.
+    media: [],
   };
   if (post.image) {
     if (!/\.(jpe?g|png)$/i.test(post.image) || !existsSync(`public${post.image}`)) {
@@ -58,6 +61,7 @@ for (const post of fresh) {
       process.exit(1);
     }
     payload.image_url = SITE + post.image;
+    payload.media = [{ mediaFormat: 'PHOTO', sourceUrl: payload.image_url }];
   }
   if (dryRun) {
     console.log('Would send:', JSON.stringify(payload));
