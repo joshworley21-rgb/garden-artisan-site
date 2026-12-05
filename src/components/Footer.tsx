@@ -1,3 +1,4 @@
+import WhatsAppButton from '@/components/WhatsAppButton';
 import { Facebook, Instagram, Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -144,6 +145,7 @@ const Footer = () => {
           </p>
         </div>
       </div>
+      <WhatsAppButton />
     </footer>
   );
 };

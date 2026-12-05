@@ -4,6 +4,7 @@ import HeroSection from '@/components/HeroSection';
 import ServicesSection from '@/components/ServicesSection';
 import AboutSection from '@/components/AboutSection';
 import GallerySection from '@/components/GallerySection';
+import PostsSection from '@/components/PostsSection';
 import Testimonials from '@/components/Testimonials';
 import AreasSection from '@/components/AreasSection';
 import ContactSection from '@/components/ContactSection';
@@ -23,6 +24,7 @@ const Index = () => {
         <ServicesSection />
         <AboutSection />
         <GallerySection />
+        <PostsSection />
         <Testimonials />
         <AreasSection />
         <ContactSection />

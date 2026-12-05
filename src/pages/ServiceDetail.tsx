@@ -84,9 +84,9 @@ const ServiceDetail = () => {
         imageAlt={`${service.navLabel} by JW Garden Services in the Aylesbury area`}
         jsonLd={jsonLd}
       />
-      <PageLayout eyebrow={service.eyebrow} title={service.h1} intro={service.intro}>
+      <PageLayout eyebrow={service.eyebrow} title={service.h1} intro={service.intro} image={service.gallery[0] ?? service.image}>
         {/* Main copy + hero image */}
-        <section className="section-padding bg-background">
+        <section className="section-padding bg-[hsl(60_29%_95%)]">
           <div className="container-wide grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             <div className="space-y-10">
               {service.body.map((block) => (
@@ -126,7 +126,7 @@ const ServiceDetail = () => {
                 decoding="async"
                 className="w-full rounded-lg shadow-elevated object-cover aspect-[4/3]"
               />
-              <div className="rounded-lg border border-border/60 bg-secondary/30 p-6 sm:p-8">
+              <div className="rounded-xl border border-border/70 bg-card p-6 sm:p-8 shadow-[0_22px_45px_-28px_hsl(156_24%_11%/0.35)]">
                 <h2 className="font-heading heading-sub text-foreground mb-4">
                   What&rsquo;s included
                 </h2>
@@ -164,9 +164,7 @@ const ServiceDetail = () => {
             <h2 className="font-heading heading-section text-foreground mb-8 text-center">
               Recent {service.navLabel.toLowerCase()} work
             </h2>
-            {/* Same wall treatment as the homepage portfolio: a 2px hairline
-                gutter, no radius, no shadow. */}
-            <div className="grid sm:grid-cols-3 gap-0.5">
+            <div className="grid sm:grid-cols-3 gap-3">
               {service.gallery.map((img, i) => (
                 <img
                   key={img.src}
@@ -178,7 +176,7 @@ const ServiceDetail = () => {
                   alt={`${service.navLabel} project by JW Garden Services in the Aylesbury area, example ${i + 1}`}
                   loading="lazy"
                   decoding="async"
-                  className="w-full object-cover aspect-[4/3]"
+                  className="w-full rounded-lg object-cover aspect-[4/3] transition-transform duration-700 hover:scale-[1.02] motion-reduce:transform-none"
                 />
               ))}
             </div>
@@ -193,7 +191,7 @@ const ServiceDetail = () => {
         </section>
 
         {/* FAQs */}
-        <section className="section-padding bg-background">
+        <section className="section-padding bg-[hsl(60_29%_95%)]">
           <div className="container-wide max-w-3xl">
             <h2 className="font-heading heading-section text-foreground mb-8">
               {service.navLabel} FAQs
@@ -220,7 +218,7 @@ const ServiceDetail = () => {
                 <Link
                   key={s.slug}
                   to={`/services/${s.slug}`}
-                  className="group rounded-lg border border-border/60 bg-card p-6 shadow-soft transition-[transform,border-color,box-shadow] hover:-translate-y-1 hover:border-accent/40 hover:shadow-elevated"
+                  className="group rounded-xl border border-border/60 bg-card p-6 shadow-soft transition-[transform,border-color,box-shadow] hover:-translate-y-1 hover:border-accent/40 hover:shadow-elevated"
                 >
                   <h3 className="font-heading heading-sub text-foreground mb-2 group-hover:text-primary transition-colors">
                     {s.navLabel}

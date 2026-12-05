@@ -73,9 +73,9 @@ const AreaDetail = () => {
         imageAlt={`Garden maintained by JW Garden Services in ${area.town}, Buckinghamshire`}
         jsonLd={jsonLd}
       />
-      <PageLayout eyebrow={area.eyebrow} title={area.h1} intro={area.intro}>
+      <PageLayout eyebrow={area.eyebrow} title={area.h1} intro={area.intro} image={area.gallery[0] ?? area.image}>
         {/* Copy + local facts */}
-        <section className="section-padding bg-background">
+        <section className="section-padding bg-[hsl(60_29%_95%)]">
           <div className="container-wide grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             <div className="space-y-10">
               {area.body.map((block) => (
@@ -124,7 +124,7 @@ const AreaDetail = () => {
                 decoding="async"
                 className="w-full rounded-lg shadow-elevated object-cover aspect-[4/3]"
               />
-              <div className="rounded-lg border border-border/60 bg-secondary/30 p-6 sm:p-8">
+              <div className="rounded-xl border border-border/70 bg-card p-6 sm:p-8 shadow-[0_22px_45px_-28px_hsl(156_24%_11%/0.35)]">
                 <h2 className="font-heading heading-sub text-foreground mb-4">
                   Why we&rsquo;re local to {area.town}
                 </h2>
@@ -183,7 +183,7 @@ const AreaDetail = () => {
                 <Link
                   key={s.slug}
                   to={`/services/${s.slug}`}
-                  className="group rounded-lg border border-border/60 bg-card p-6 shadow-soft transition-[transform,border-color,box-shadow] hover:-translate-y-1 hover:border-accent/40 hover:shadow-elevated"
+                  className="group rounded-xl border border-border/60 bg-card p-6 shadow-soft transition-[transform,border-color,box-shadow] hover:-translate-y-1 hover:border-accent/40 hover:shadow-elevated"
                 >
                   <h3 className="font-heading heading-sub text-foreground mb-2 group-hover:text-primary transition-colors">
                     {s.navLabel}
@@ -199,7 +199,7 @@ const AreaDetail = () => {
         </section>
 
         {/* Gallery */}
-        <section className="section-padding bg-background">
+        <section className="section-padding bg-[hsl(60_29%_95%)]">
           <div className="container-wide">
             <h2 className="font-heading heading-section text-foreground mb-8 text-center">
               Gardens we look after near {area.town}
@@ -241,7 +241,7 @@ const AreaDetail = () => {
         </section>
 
         {/* Nearby areas */}
-        <section className="section-padding bg-background">
+        <section className="section-padding bg-[hsl(60_29%_95%)]">
           <div className="container-wide text-center">
             <h2 className="font-heading heading-section text-foreground mb-8">
               We also cover nearby

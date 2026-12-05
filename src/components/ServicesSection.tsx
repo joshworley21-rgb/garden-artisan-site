@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { services } from '@/lib/services';
 
 // The four services do not carry equal weight — maintenance and landscaping are
@@ -9,7 +10,7 @@ const mediaHeights = ['h-64 lg:h-80', 'h-64 lg:h-80', 'h-56 lg:h-64', 'h-56 lg:h
 
 const ServicesSection = () => {
   return (
-    <section id="services" className="section-padding bg-background">
+    <section id="services" className="section-padding bg-[hsl(60_29%_95%)]">
       <div className="container-wide">
         {/* Section opener: left-aligned, sentence case, no letter-spaced eyebrow. */}
         <div className="mb-12 lg:mb-16">
@@ -33,7 +34,7 @@ const ServicesSection = () => {
           {services.map((service, index) => (
             <article
               key={service.slug}
-              className={`group relative flex flex-col overflow-hidden rounded-lg border border-border bg-card transition-colors duration-300 hover:border-primary/40 ${spans[index] ?? 'lg:col-span-6'}`}
+              className={`group relative flex flex-col overflow-hidden rounded-xl border border-border/70 bg-card transition-[transform,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_22px_45px_-20px_hsl(156_24%_11%/0.35)] motion-reduce:transform-none ${spans[index] ?? 'lg:col-span-6'}`}
             >
               <div className={`relative overflow-hidden ${mediaHeights[index] ?? 'h-60'}`}>
                 <img
@@ -47,6 +48,9 @@ const ServicesSection = () => {
                   decoding="async"
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transform-none"
                 />
+                <span className="absolute left-4 top-4 rounded-full bg-[hsl(60_29%_95%/0.92)] px-3 py-1 font-body text-xs font-medium tracking-[0.08em] text-foreground backdrop-blur-sm" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
               </div>
 
               <div className="flex flex-1 flex-col p-6 lg:p-8">
@@ -58,9 +62,10 @@ const ServicesSection = () => {
                 </p>
                 <Link
                   to={`/services/${service.slug}`}
-                  className="mt-6 inline-flex items-center font-body text-sm text-primary"
+                  className="mt-6 inline-flex items-center gap-2 font-body text-sm font-medium text-primary"
                 >
                   <span className="cta-move">Find out more</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none" aria-hidden="true" />
                   <span className="absolute inset-0" aria-hidden="true" />
                   <span className="sr-only"> about {service.navLabel.toLowerCase()}</span>
                 </Link>

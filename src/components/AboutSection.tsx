@@ -50,7 +50,7 @@ const AboutSection = () => {
               alt="Wisteria in full flower trained across the front of a brick house"
               loading="lazy"
               decoding="async"
-              className="w-full rounded-lg object-cover aspect-[4/3] md:aspect-[16/9] lg:aspect-[3/4] border border-border"
+              className="w-full rounded-lg object-cover aspect-[4/3] md:aspect-[16/9] lg:aspect-[3/4] lg:rounded-t-[999px] lg:rounded-b-md shadow-[0_30px_60px_-30px_hsl(156_24%_11%/0.45)]"
             />
           </div>
 

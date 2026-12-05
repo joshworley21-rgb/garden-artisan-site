@@ -1,3 +1,5 @@
+import data from './reviews.json';
+
 export interface Review {
   author: string;
   rating: number; // 1–5
@@ -11,14 +13,7 @@ export interface Review {
 export const reviewProfileUrl =
   'https://www.google.com/maps/search/?api=1&query=JW%20Garden%20Services%20Bierton%20Aylesbury';
 
-// Real customer reviews. Add more as they come in — name, star rating,
-// optional date (YYYY-MM-DD), source and the text. Leave the array empty and
-// the testimonials section simply won't render.
-export const reviews: Review[] = [
-  {
-    author: 'Zoe',
-    rating: 5,
-    source: 'Google',
-    body: 'Josh is friendly, hardworking and trustworthy. He always turns up on time and carries out his duties to the highest of standards. We would highly recommend his services.',
-  },
-];
+// Real customer reviews, newest first, in reviews.json. New Google reviews
+// arrive as pull requests from .github/workflows/gbp-review.yml (fed by Make);
+// you can also add them by hand. An empty list hides the reviews section.
+export const reviews = data as Review[];

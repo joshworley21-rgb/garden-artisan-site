@@ -15,11 +15,12 @@ const About = () => (
       path="/about"
     />
     <PageLayout
+      image={images['jw-g1']}
       eyebrow="About"
       title="Trained gardener, not a mow and go"
       intro="I'm Josh. I got into gardening young, helping my grandad in his garden, and by the time I left school I knew it was what I wanted to do. I studied horticulture at BCA, then did an apprenticeship before starting JW Garden Services in 2017."
     >
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-[hsl(60_29%_95%)]">
         <div className="container-wide grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
           <div className="space-y-6 font-body text-lg text-muted-foreground leading-relaxed measure">
             <p>

@@ -26,7 +26,7 @@ export default {
         body: ['var(--font-body)', 'system-ui', 'sans-serif'],
       },
       colors: {
-        'hero-cream': '#EDEBE2',
+        'hero-cream': 'hsl(var(--card))',
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

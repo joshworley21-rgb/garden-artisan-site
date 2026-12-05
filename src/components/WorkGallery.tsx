@@ -10,7 +10,7 @@ const WorkGallery = () => (
       <section
         key={group.id}
         id={group.id}
-        className={`section-padding ${groupIndex % 2 === 1 ? 'bg-secondary/30' : 'bg-background'}`}
+        className={`section-padding ${groupIndex % 2 === 1 ? 'bg-secondary/30' : 'bg-[hsl(60_29%_95%)]'}`}
       >
         <div className="container-wide">
           <h2 className="font-heading heading-section text-foreground mb-10 md:mb-14">

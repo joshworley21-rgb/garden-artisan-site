@@ -24,7 +24,7 @@ const NotFound = () => {
         path="/404"
         noindex
       />
-      <section className="section-padding bg-background">
+      <section className="section-padding bg-[hsl(60_29%_95%)]">
         <div className="container-reading">
           <ul className="grid sm:grid-cols-2 gap-x-10">
             {services.map((service) => (

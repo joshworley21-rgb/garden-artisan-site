@@ -1,0 +1,64 @@
+# A new Google review arrives from Make (as a repository_dispatch of type
+# "new-review"). If it's 4 or 5 stars with some text, add it to
+# src/lib/reviews.json on a new branch and open a pull request for Josh to merge.
+#
+# The Make scenario calls:
+#   POST https://api.github.com/repos/joshworley21-rgb/garden-artisan-site/dispatches
+#   { "event_type": "new-review",
+#     "client_payload": { "author": …, "rating": …, "comment": …, "date": … } }
+# with a fine-grained token that can only write to this repo.
+name: Google review
+
+on:
+  repository_dispatch:
+    types: [new-review]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: gbp-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Add review
+        id: add
+        env:
+          REVIEW_JSON: ${{ toJSON(github.event.client_payload) }}
+        run: node scripts/add-review.mjs
+
+      - name: Open a pull request
+        if: steps.add.outputs.added == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUTHOR: ${{ steps.add.outputs.author }}
+          REASON: ${{ steps.add.outputs.reason }}
+        run: |
+          branch="review/$(date +%Y%m%d-%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add src/lib/reviews.json
+          git commit -m "Add Google review from $AUTHOR"
+          git push origin "$branch"
+          body="A new $REASON came in on Google. Merge to show it in the reviews section of the website. Only the reviewer's first name is used; edit src/lib/reviews.json in this pull request if anything needs changing."
+          gh pr create --base main --head "$branch" \
+            --title "New Google review from $AUTHOR" \
+            --body "$body"
+
+      - name: Nothing to add
+        if: steps.add.outputs.added != 'true'
+        env:
+          REASON: ${{ steps.add.outputs.reason }}
+        run: |
+          echo "Not added to the site - $REASON"

@@ -1,5 +1,6 @@
 import Seo from '@/components/Seo';
 import PageLayout from '@/components/PageLayout';
+import { images } from '@/lib/images';
 import WorkGallery from '@/components/WorkGallery';
 import ContactSection from '@/components/ContactSection';
 import { allProjects } from '@/lib/projects';
@@ -33,13 +34,14 @@ const Work = () => (
       jsonLd={jsonLd}
     />
     <PageLayout
+      image={images['jw-work-lupins-lawn']}
       eyebrow="Portfolio"
       title="Our Work"
       intro="Gardens we look after week to week, borders we've planted and structures we've built, photographed on the job rather than staged."
     >
       <WorkGallery />
 
-      <section className="section-padding bg-background border-t border-border">
+      <section className="section-padding bg-[hsl(60_29%_95%)] border-t border-border">
         <div className="container-wide max-w-3xl">
           <h2 className="font-heading heading-section text-foreground mb-5">
             Thinking about your own garden?

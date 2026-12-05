@@ -36,15 +36,15 @@ const tiles = picks.map(({ key, service }) => {
 
 const GallerySection = () => {
   return (
-    <section id="work" className="section-padding bg-background border-t border-border">
+    <section id="work" className="section-padding bg-primary text-primary-foreground">
       <div className="container-wide">
         <div className="mb-10 lg:mb-14">
-          <p className="kicker font-body mb-6">Portfolio</p>
+          <p className="kicker kicker-invert font-body mb-6">Portfolio</p>
           <div className="grid lg:grid-cols-12 gap-6 lg:gap-12 items-end">
-            <h2 className="lg:col-span-7 font-heading heading-section text-foreground">
+            <h2 className="lg:col-span-7 font-heading heading-section text-primary-foreground">
               Our Recent Work
             </h2>
-            <p className="lg:col-span-5 font-body text-muted-foreground leading-relaxed">
+            <p className="lg:col-span-5 font-body text-primary-foreground/70 leading-relaxed">
               A few of the gardens we look after, and some of the work we&rsquo;ve built.
             </p>
           </div>
@@ -53,7 +53,7 @@ const GallerySection = () => {
         {/* Phones: feature full width, then pairs, last one full width.
             Desktop: feature spans 2x2 on the left, two stacked beside it,
             then a row of three. */}
-        <ul className="grid grid-cols-2 lg:grid-cols-3 gap-0.5">
+        <ul className="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
           {tiles.map((tile, index) => {
             const feature = index === 0;
             const lastOnPhone = index === tiles.length - 1;
@@ -70,7 +70,7 @@ const GallerySection = () => {
               >
                 <Link
                   to={tile.service.to}
-                  className="group relative block h-full overflow-hidden bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="group relative block h-full overflow-hidden rounded-lg bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary"
                 >
                   <img
                     src={tile.image.src}
@@ -87,7 +87,7 @@ const GallerySection = () => {
                     alt={tile.alt}
                     loading={index < 2 ? 'eager' : 'lazy'}
                     decoding="async"
-                    className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transform-none ${
+                    className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transform-none ${
                       feature ? 'aspect-[4/3] lg:aspect-auto' : lastOnPhone ? 'aspect-[16/9] lg:aspect-[4/3]' : 'aspect-square sm:aspect-[4/3]'
                     }`}
                   />
@@ -106,7 +106,7 @@ const GallerySection = () => {
         </ul>
 
         <div className="mt-10 lg:mt-12 flex justify-center">
-          <Button variant="outline" size="lg" asChild>
+          <Button variant="heroOutline" size="lg" asChild>
             <Link to="/our-work" className="group gap-2">
               See all our work
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
