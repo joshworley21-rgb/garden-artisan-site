@@ -9,7 +9,7 @@ const Privacy = () => (
       path="/privacy"
     />
     <PageLayout eyebrow="Legal" title="Privacy Policy">
-    <section className="section-padding bg-background">
+    <section className="section-padding bg-[hsl(60_29%_95%)]">
       <div className="container-wide max-w-3xl font-body text-muted-foreground leading-relaxed space-y-6">
         <p>
           JW Garden Services respects your privacy. This policy explains what information we

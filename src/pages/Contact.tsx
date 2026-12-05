@@ -1,5 +1,6 @@
 import Seo from '@/components/Seo';
 import PageLayout from '@/components/PageLayout';
+import { images } from '@/lib/images';
 import ContactSection from '@/components/ContactSection';
 
 const Contact = () => (
@@ -10,6 +11,7 @@ const Contact = () => (
       path="/contact"
     />
     <PageLayout
+      image={images['jw-work-penstemon-salvia']}
     eyebrow="Get in Touch"
     title="Contact Us"
     intro="Tell us about your garden and we'll get back to you with friendly, practical advice and a clear quote."
