@@ -9,12 +9,20 @@
  *
  * Write posts exactly as Josh would post them. Never invent one.
  * `date` is optional (YYYY-MM-DD).
+ *
+ * `image` is optional: a JPG in public/assets/posts/, made with
+ * `python3 scripts/make_post_photo.py <photo> <name>` (strips GPS/EXIF,
+ * resizes to 1200px). Google only takes JPG or PNG for post photos, so use
+ * that script rather than pointing at one of the site's .webp files.
+ * `imageAlt` describes the photo. Only ever use Josh's own photos of the job.
  */
 import data from './posts.json';
 
 export interface GardenPost {
   date?: string;
   body: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export const posts: GardenPost[] = data;

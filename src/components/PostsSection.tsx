@@ -26,7 +26,19 @@ const PostsSection = () => {
 
         <ul className={`grid gap-6 ${latest.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}`}>
           {latest.map((post, i) => (
-            <li key={i} className="flex flex-col rounded-xl border border-border/70 border-t-4 border-t-primary bg-card p-6 lg:p-7">
+            <li key={i} className={`flex flex-col overflow-hidden rounded-xl border border-border/70 bg-card ${post.image ? '' : 'border-t-4 border-t-primary'}`}>
+              {post.image && (
+                <img
+                  src={post.image}
+                  alt={post.imageAlt ?? ''}
+                  width={1200}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                  className="block w-full aspect-[4/3] object-cover"
+                />
+              )}
+              <div className="flex flex-1 flex-col p-6 lg:p-7">
               {post.date && (
                 <time dateTime={post.date} className="font-body text-xs uppercase tracking-[0.08em] text-muted-foreground mb-3">
                   {formatDate(post.date)}
@@ -34,6 +46,7 @@ const PostsSection = () => {
               )}
               <p className="font-body text-foreground leading-relaxed flex-1">{post.body}</p>
               <p className="mt-4 font-body text-sm text-muted-foreground">Josh</p>
+              </div>
             </li>
           ))}
         </ul>

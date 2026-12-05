@@ -9,7 +9,7 @@
  * Needs MAKE_POST_WEBHOOK_URL. Without it, or with nothing new, it does nothing.
  * Use --dry-run to print what it would send.
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
 const before = process.argv[2];
@@ -48,10 +48,33 @@ for (const post of fresh) {
     summary: post.body,
     date: post.date ?? null,
     call_to_action: { type: 'LEARN_MORE', url: SITE },
+    // Full URL of a JPG on the live site, or null for a text-only post.
+    // Make maps this into the Google post's photo.
+    image_url: null,
   };
+  if (post.image) {
+    if (!/\.(jpe?g|png)$/i.test(post.image) || !existsSync(`public${post.image}`)) {
+      console.error(`Post photo ${post.image} must be a .jpg/.png in public/ (use scripts/make_post_photo.py).`);
+      process.exit(1);
+    }
+    payload.image_url = SITE + post.image;
+  }
   if (dryRun) {
     console.log('Would send:', JSON.stringify(payload));
     continue;
+  }
+  // The deploy runs alongside this, so wait (up to 15 min) until the photo is
+  // actually on the live site before asking Google to fetch it.
+  if (payload.image_url) {
+    let live = false;
+    for (let i = 0; i < 30 && !live; i++) {
+      live = await fetch(payload.image_url, { method: 'HEAD' }).then((r) => r.ok).catch(() => false);
+      if (!live) await new Promise((r) => setTimeout(r, 30_000));
+    }
+    if (!live) {
+      console.error(`${payload.image_url} still isn't live after 15 minutes; post not sent.`);
+      process.exit(1);
+    }
   }
   const res = await fetch(webhook, {
     method: 'POST',
