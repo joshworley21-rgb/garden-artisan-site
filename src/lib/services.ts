@@ -14,6 +14,15 @@ export interface ServiceContent {
   includes: string[];
   faqs: { q: string; a: string }[];
   gallery: ResponsiveImage[];
+  pricing: ServicePricing;
+}
+
+export interface ServicePricing {
+  intro: string;
+  factors: { label: string; detail: string }[];
+  /** Typical prices. Only add ranges Josh has confirmed; the table is hidden while this is empty. */
+  ranges: { job: string; price: string }[];
+  note?: string;
 }
 
 export const services: ServiceContent[] = [
@@ -83,6 +92,37 @@ export const services: ServiceContent[] = [
         a: 'About 25 miles around Bierton and Aylesbury. That takes in Buckingham, Tring, Waddesdon, Stone, Wing, Haddenham, Leighton Buzzard, Chesham, Amersham and Great Missenden.',
       },
     ],
+    pricing: {
+      intro:
+        'Every garden is priced on its own, and you get a fixed price per visit before we start. These are the things that move it up or down.',
+      factors: [
+        {
+          label: 'Size, and how much of it is lawn',
+          detail: 'A big lawn on a ride-on is quicker than a small one full of beds and edges. Lots of edging and fiddly borders take the most time.',
+        },
+        {
+          label: 'How often we come',
+          detail: 'Weekly visits are shorter because nothing has had time to grow. Fortnightly or monthly visits take a bit longer each time.',
+        },
+        {
+          label: 'The state it\'s in to start with',
+          detail: 'If the garden has got away from you, the first visit or two cost more while we get it back. After that it drops to the normal visit price.',
+        },
+        {
+          label: 'Hedges',
+          detail: 'Height and length matter most. Anything we can\'t reach from the ground needs a platform, which adds time.',
+        },
+        {
+          label: 'Green waste',
+          detail: 'If it can go in your garden waste bin, that\'s cheapest. If there\'s too much, we take it away and that goes on the quote.',
+        },
+        {
+          label: 'Access',
+          detail: 'A wide side gate is easy. Steps, a narrow passage or no parking nearby all slow things down a little.',
+        },
+      ],
+      ranges: [],
+    },
     gallery: [
       images['jw-work-penstemon-salvia'],
       images['jw-maint-1'],
@@ -148,6 +188,37 @@ export const services: ServiceContent[] = [
         a: 'Aylesbury, Bierton, Buckingham, Tring, Wing, Haddenham, Leighton Buzzard, Chesham, Amersham and the surrounding parts of Bucks, Beds and Herts.',
       },
     ],
+    pricing: {
+      intro:
+        'You get a written quote with the costs broken down, so you can see where the money goes. These are the things that make the biggest difference.',
+      factors: [
+        {
+          label: 'Size of the area',
+          detail: 'We price patios and paths by the square metre. Bigger areas cost more in total but usually a bit less per metre.',
+        },
+        {
+          label: 'The paving you pick',
+          detail: 'Concrete slabs, Indian sandstone and porcelain all cost quite different amounts. Porcelain also takes longer to cut and lay. We\'ll bring samples.',
+        },
+        {
+          label: 'Digging out and taking it away',
+          detail: 'Breaking up an old patio or digging out to depth creates a lot of spoil. Skips or grab lorries are part of the cost.',
+        },
+        {
+          label: 'Access',
+          detail: 'If everything has to go through a narrow side passage by barrow, the job takes longer. Room for a mini digger saves you money.',
+        },
+        {
+          label: 'Levels and drainage',
+          detail: 'Sloping gardens need steps or retaining walls. Clay soil round Aylesbury often needs extra drainage so water runs away from the house.',
+        },
+        {
+          label: 'Fencing',
+          detail: 'Concrete posts last longer than timber and cost a bit more up front. Feather edge, closeboard and slatted panels are all priced differently.',
+        },
+      ],
+      ranges: [],
+    },
     gallery: [images['jw-work-new-turf'], images['jw-g7'], images['jw-work-20250529_160433'], images['jw-g4'], images['jw-g5'], images['jw-work-20230526_090054']],
   },
   {
@@ -206,6 +277,33 @@ export const services: ServiceContent[] = [
         a: 'It depends on the size of the garden and whether there\'s any paving or fencing involved. I come and look, then send you a written quote. Bigger jobs can be done in stages if that\'s easier on the budget.',
       },
     ],
+    pricing: {
+      intro:
+        'Planting jobs vary a lot, so I come and look first and then send over a written quote. These are the main things that change the price.',
+      factors: [
+        {
+          label: 'Plant sizes',
+          detail: 'Small pots cost less but take a couple of years to fill out. Bigger plants give you a finished look straight away and cost more.',
+        },
+        {
+          label: 'How much you\'re planting',
+          detail: 'One border or the whole garden. More area means more plants, more compost and more mulch.',
+        },
+        {
+          label: 'Getting the ground ready',
+          detail: 'Old shrubs, roots and bindweed have to come out first. Heavy clay usually needs compost dug in so the new plants take.',
+        },
+        {
+          label: 'Hard landscaping',
+          detail: 'If the design needs edging, paths, sleepers or a patio, those are priced on top of the planting.',
+        },
+        {
+          label: 'Doing it in stages',
+          detail: 'Bigger makeovers can be split over a season. You pay for each stage as it\'s done.',
+        },
+      ],
+      ranges: [],
+    },
     gallery: [
       images['jw-work-pleached-border'],
       images['jw-work-winter-trough'],
@@ -275,6 +373,34 @@ export const services: ServiceContent[] = [
         a: 'Anything from a single office frontage up to multi building grounds. If a site is too big for us to do properly, I\'ll tell you straight rather than take it on.',
       },
     ],
+    pricing: {
+      intro:
+        'Commercial sites get a fixed schedule and a fixed monthly price, so you can budget for the year. These are the things the price is built from.',
+      factors: [
+        {
+          label: 'Size of the site',
+          detail: 'How much lawn, how many metres of hedge, and how many beds and planters there are.',
+        },
+        {
+          label: 'Visits per year',
+          detail: 'Most sites want weekly or fortnightly cuts in the growing season and fewer visits over winter. The total is spread into equal monthly invoices.',
+        },
+        {
+          label: 'When we work',
+          detail: 'Early starts and out of hours visits are normal for us, and we\'ll agree times that suit the site.',
+        },
+        {
+          label: 'Hard surfaces',
+          detail: 'Weed control on car parks, paths and gravel adds to the schedule, and so does a litter pick before every cut.',
+        },
+        {
+          label: 'Waste',
+          detail: 'Whether there\'s a green waste bin on site or we take everything away.',
+        },
+      ],
+      ranges: [],
+      note: 'I can send over our insurance details and risk assessments whenever you need them.',
+    },
     gallery: [images['jw-g6'], images['jw-g8'], images['jw-work-20250507_134138']],
   },
 ];

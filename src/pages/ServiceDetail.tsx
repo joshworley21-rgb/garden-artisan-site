@@ -158,8 +158,67 @@ const ServiceDetail = () => {
           </div>
         </section>
 
+        {/* What affects the price */}
+        <section id="pricing" className="section-padding bg-secondary/30">
+          <div className="container-wide max-w-4xl">
+            <h2 className="font-heading heading-section text-foreground mb-4">
+              What affects the price
+            </h2>
+            <p className="font-body text-lg text-muted-foreground leading-relaxed mb-8">
+              {service.pricing.intro}
+            </p>
+
+            {service.pricing.ranges.length > 0 && (
+              <div className="mb-10 overflow-hidden rounded-xl border border-border/70 bg-card">
+                <table className="w-full text-left font-body">
+                  <caption className="sr-only">Typical {service.navLabel.toLowerCase()} prices</caption>
+                  <thead className="bg-primary/5">
+                    <tr>
+                      <th scope="col" className="px-5 py-3 text-sm font-semibold text-foreground">Typical job</th>
+                      <th scope="col" className="px-5 py-3 text-sm font-semibold text-foreground">Usually costs</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {service.pricing.ranges.map((r) => (
+                      <tr key={r.job} className="border-t border-border/60">
+                        <td className="px-5 py-3 text-foreground">{r.job}</td>
+                        <td className="px-5 py-3 text-foreground whitespace-nowrap">{r.price}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="px-5 py-3 border-t border-border/60 text-sm text-muted-foreground">
+                  A guide only. Your written quote is the price you pay.
+                </p>
+              </div>
+            )}
+
+            <dl className="grid sm:grid-cols-2 gap-x-10 gap-y-6">
+              {service.pricing.factors.map((f) => (
+                <div key={f.label}>
+                  <dt className="font-heading text-lg font-semibold text-foreground mb-1">{f.label}</dt>
+                  <dd className="font-body text-muted-foreground leading-relaxed">{f.detail}</dd>
+                </div>
+              ))}
+            </dl>
+
+            {service.pricing.note && (
+              <p className="mt-8 font-body text-muted-foreground">{service.pricing.note}</p>
+            )}
+
+            <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
+              <Button variant="elegant" size="lg" asChild>
+                <Link to="/contact">Get a free written quote</Link>
+              </Button>
+              <span className="font-body text-sm text-muted-foreground">
+                I&rsquo;ll come and have a look. No obligation.
+              </span>
+            </div>
+          </div>
+        </section>
+
         {/* Gallery */}
-        <section className="section-padding bg-secondary/30">
+        <section className="section-padding bg-[hsl(60_29%_95%)]">
           <div className="container-wide">
             <h2 className="font-heading heading-section text-foreground mb-8 text-center">
               Recent {service.navLabel.toLowerCase()} work
@@ -191,7 +250,7 @@ const ServiceDetail = () => {
         </section>
 
         {/* FAQs */}
-        <section className="section-padding bg-[hsl(60_29%_95%)]">
+        <section className="section-padding bg-secondary/30">
           <div className="container-wide max-w-3xl">
             <h2 className="font-heading heading-section text-foreground mb-8">
               {service.navLabel} FAQs
@@ -208,7 +267,7 @@ const ServiceDetail = () => {
         </section>
 
         {/* Other services — internal linking */}
-        <section className="section-padding bg-secondary/30">
+        <section className="section-padding bg-[hsl(60_29%_95%)]">
           <div className="container-wide">
             <h2 className="font-heading heading-section text-foreground mb-8 text-center">
               Our other services
