@@ -1,0 +1,48 @@
+# Once a week, record the Google rating and review count for JW Garden Services
+# so the Friday SEO run can track it against competitors and the 2 Dec baseline.
+#
+# Writes to gbp-reviews.json on the `stats` branch, not main, so it never
+# triggers a deploy.
+#
+# Needs the repo secret GOOGLE_PLACES_API_KEY (a Google Cloud API key with the
+# "Places API (New)" enabled). Can also be run by hand from the Actions tab.
+name: Review count
+
+on:
+  schedule:
+    - cron: '17 20 * * 4' # Thursday evening, ahead of the Friday SEO run
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: review-count
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: stats
+          path: stats-data
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch rating and review count
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+        run: node scripts/fetch-review-count.mjs stats-data/gbp-reviews.json
+      - name: Save to the stats branch
+        working-directory: stats-data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add gbp-reviews.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Review count $(date -u +%F)"
+          git push
