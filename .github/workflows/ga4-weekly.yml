@@ -1,0 +1,54 @@
+# Once a week, record last week's enquiries (form, phone, WhatsApp) and Google
+# search visits from Google Analytics, so the Friday SEO run can say whether the
+# SEO work is bringing in enquiries.
+#
+# Writes to ga4-weekly.json on the `stats` branch, not main, so it never
+# triggers a deploy.
+#
+# Needs two repo secrets:
+#   GA4_PROPERTY_ID           the numeric GA4 property ID
+#   GA4_SERVICE_ACCOUNT_JSON  the whole JSON key of a service account with
+#                             Viewer access to that property
+# Can also be run by hand from the Actions tab.
+name: Enquiry stats
+
+on:
+  schedule:
+    - cron: '37 20 * * 4' # Thursday evening, after Review count, before the Friday SEO run
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats-branch
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: stats
+          path: stats-data
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch last week's enquiries and search visits
+        env:
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GA4_SERVICE_ACCOUNT_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/fetch-ga4-weekly.mjs stats-data/ga4-weekly.json
+      - name: Save to the stats branch
+        working-directory: stats-data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add ga4-weekly.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Enquiry stats $(date -u +%F)"
+          git pull --rebase
+          git push

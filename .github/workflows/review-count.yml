@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: review-count
+  group: stats-branch
   cancel-in-progress: false
 
 jobs:
@@ -45,4 +45,5 @@ jobs:
           git add gbp-reviews.json
           git diff --cached --quiet && exit 0
           git commit -m "Review count $(date -u +%F)"
+          git pull --rebase
           git push
