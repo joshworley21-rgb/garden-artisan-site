@@ -14,7 +14,7 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <Seo
-        title="Garden Maintenance & Landscaping | Bucks, Beds & Herts"
+        title="Garden Maintenance & Landscaping | Bucks, Beds & Herts | JW Garden Services"
         description="Garden maintenance, landscaping and planting across Buckinghamshire, Bedfordshire and Hertfordshire. Based in Aylesbury, trusted since 2017. Free quotes."
         path="/"
       />

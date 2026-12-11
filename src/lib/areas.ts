@@ -633,9 +633,9 @@ export const areas: AreaContent[] = [
     town: 'Amersham',
     h1: 'Gardeners in Amersham',
     eyebrow: 'Amersham & Old Amersham',
-      seoTitle: 'Gardeners in Amersham | JW Garden Services',
+      seoTitle: 'Gardeners in Amersham | Maintenance & Landscaping | JW Garden Services',
     seoDescription:
-      'Gardener near you in Amersham, Old Amersham and Little Chalfont: weekly maintenance, hedge cutting, patios and planting. Free quotes.',
+      'Gardener in Amersham, Old Amersham and Little Chalfont: weekly garden maintenance, hedge cutting, landscaping and patios. Free quotes.',
     intro:
       'Amersham has two very different sets of gardens. The older cottage plots down in the town, and the larger hillside gardens up on the Hill. We look after both, with regular maintenance and landscaping.',
     image: images['jw-g1'],
@@ -653,6 +653,14 @@ export const areas: AreaContent[] = [
         paragraphs: [
           'Amersham has a lot of gardens that were planted well thirty or forty years ago and have quietly outgrown themselves. Bringing one back\'s usually pruning, thinning and clearing rather than starting again, and it costs a fraction of a redesign.',
           'Where a garden does need reworking we do the landscaping too. Patios, paths, new borders and planting that suits the chalky Chilterns soil.',
+        ],
+      },
+      {
+        heading: 'Regular garden maintenance in Amersham',
+        paragraphs: [
+          'From March to October most Amersham gardens are on a weekly or fortnightly visit. Lawn cut and edged, borders weeded, and anything that\'s due that month done while we\'re there. We try to keep Amersham and Chesham on the same day, so it\'s usually the same day each week for you too.',
+          'The big boundary hedges up on the Hill get cut twice a year, late June and again in early September, so they stay thick at the base. Over winter it\'s a lighter visit. Pruning, clearing leaves and a general tidy.',
+          'If you\'re after a gardener in Amersham for next year, it\'s worth getting in touch before the spring. Once the grass gets going the diary fills up quite quickly.',
         ],
       },
     ],
@@ -674,6 +682,10 @@ export const areas: AreaContent[] = [
       {
         q: 'Do you take on regular weekly visits in Amersham?',
         a: 'We do, though because it\'s a longer run we prefer to group Amersham and Chesham customers on the same day. Ask us which day we\'re in the area.',
+      },
+      {
+        q: 'Do you do landscaping in Amersham as well?',
+        a: 'Yes. Patios, paths, fencing, turfing and new borders. I\'ll come and have a look, and send over a written quote with the costs broken down. No obligation.',
       },
     ],
     gallery: [images['jw-g4'], images['jw-maint-1'], images['jw-g8']],
