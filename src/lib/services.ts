@@ -220,7 +220,7 @@ export const services: ServiceContent[] = [
     navLabel: 'Commercial Maintenance',
     h1: 'Commercial Grounds Maintenance in Buckinghamshire',
     eyebrow: 'For businesses',
-      seoTitle: 'Commercial Grounds Maintenance Buckinghamshire | JW Garden Services',
+      seoTitle: 'Commercial Grounds Maintenance, Bucks | JW Garden Services',
     seoDescription:
       'Grounds maintenance across Buckinghamshire for offices, schools, care homes and managed sites. Based near Aylesbury. Fixed schedule, monthly invoice, and you deal with me.',
     intro:
