@@ -26,7 +26,7 @@ export const areas: AreaContent[] = [
     town: 'Aylesbury',
     h1: 'Gardeners in Aylesbury',
     eyebrow: 'Local to Aylesbury',
-      seoTitle: 'Gardeners in Aylesbury | Weekly Garden Maintenance | JW Garden Services',
+      seoTitle: 'Gardeners in Aylesbury | Weekly Visits | JW Garden Services',
     seoDescription:
       'Gardener near you in Aylesbury: weekly garden maintenance, landscaping and planting across Aylesbury and HP19 to HP22. Free quotes.',
     intro:
@@ -472,7 +472,7 @@ export const areas: AreaContent[] = [
     town: 'Leighton Buzzard',
     h1: 'Gardeners in Leighton Buzzard',
     eyebrow: 'Leighton Buzzard & Linslade',
-      seoTitle: 'Gardeners & Garden Services in Leighton Buzzard | JW Garden Services',
+      seoTitle: 'Gardeners in Leighton Buzzard | JW Garden Services',
     seoDescription:
       'Garden services in Leighton Buzzard and Linslade: weekly garden maintenance, lawn care, hedge cutting, patios and planting. Free quotes.',
     intro:
@@ -633,7 +633,7 @@ export const areas: AreaContent[] = [
     town: 'Amersham',
     h1: 'Gardeners in Amersham',
     eyebrow: 'Amersham & Old Amersham',
-      seoTitle: 'Gardeners in Amersham | Maintenance & Landscaping | JW Garden Services',
+      seoTitle: 'Gardeners in Amersham | Landscaping | JW Garden Services',
     seoDescription:
       'Gardener in Amersham, Old Amersham and Little Chalfont: weekly garden maintenance, hedge cutting, landscaping and patios. Free quotes.',
     intro:
