@@ -69,6 +69,26 @@ const Footer = () => {
                 </svg>
               </a>
             </div>
+            <p className="mt-4 font-body text-sm text-background/70">
+              Also listed on{' '}
+              <a
+                href="https://aylesbury.info/list/directory/jw-garden-services/"
+                target="_blank"
+                rel="noopener"
+                className="underline underline-offset-2 hover:text-hero-accent transition-colors"
+              >
+                Aylesbury info
+              </a>{' '}
+              and{' '}
+              <a
+                href="https://jwgardenservices.freeindex.co.uk/"
+                target="_blank"
+                rel="noopener"
+                className="underline underline-offset-2 hover:text-hero-accent transition-colors"
+              >
+                FreeIndex
+              </a>
+            </p>
           </div>
 
           {/* Services */}
