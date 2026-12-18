@@ -150,9 +150,9 @@ export const areas: AreaContent[] = [
     town: 'Wendover',
     h1: 'Gardeners in Wendover',
     eyebrow: 'Wendover & the Chilterns edge',
-      seoTitle: 'Gardeners in Wendover | JW Garden Services',
+      seoTitle: 'Gardeners in Wendover | Landscaping | JW Garden Services',
     seoDescription:
-      'Gardener near you in Wendover: weekly maintenance, hedge cutting, patios and planting for Wendover, Halton and Aston Clinton. Free quotes.',
+      'Gardener in Wendover, Halton and Aston Clinton: weekly maintenance, hedge cutting, and landscaping for sloping gardens. Terracing, steps and patios. Free quotes.',
     intro:
       'Wendover sits on the Chilterns escarpment and the gardens show it. Sloping plots, chalky soil and a lot of shade from mature trees. We look after gardens here weekly, fortnightly and as one off projects.',
     image: images['jw-landscaping'],
