@@ -222,7 +222,7 @@ export const services: ServiceContent[] = [
     eyebrow: 'For businesses',
       seoTitle: 'Commercial Grounds Maintenance, Bucks | JW Garden Services',
     seoDescription:
-      'Grounds maintenance across Buckinghamshire for offices, schools, care homes and managed sites. Based near Aylesbury. Fixed schedule, monthly invoice, and you deal with me.',
+      'Commercial grounds maintenance in Buckinghamshire for offices, schools, care homes and managed sites. Fixed visits and a monthly invoice, and you deal with me.',
     intro:
       'Grounds maintenance for offices, schools, pubs, care homes and managed properties around Aylesbury and Buckinghamshire, on a plan that fits your budget.',
     image: images['jw-commercial'],
