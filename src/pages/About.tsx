@@ -41,8 +41,8 @@ const About = () => (
               I'll tell you.
             </p>
             <p>
-              I'm City &amp; Guilds qualified, a member of The Gardeners Guild, and we carry
-              public liability insurance. If you need the certificates or risk assessments, just
+              I trained at Berkshire College of Agriculture (BCA), I'm City &amp; Guilds
+              qualified, a member of The Gardeners Guild, and we carry public liability insurance. If you need the certificates or risk assessments, just
               ask and I'll send them over.
             </p>
           </div>
