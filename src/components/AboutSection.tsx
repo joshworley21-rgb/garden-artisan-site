@@ -8,7 +8,7 @@ const aboutImage = images['jw-maint-3'];
 // ones they had before, and the rules underneath stay. The Guild's photographic
 // mark is separate — it lives in the footer, on every page.
 const credentials = [
-  { icon: Award, term: 'Qualified Horticulturist', detail: 'City & Guilds, trained at BCA' },
+  { icon: Award, term: 'Qualified Horticulturist', detail: 'City & Guilds, trained at Berkshire College of Agriculture' },
   { icon: Shield, term: 'Insured', detail: 'Public liability cover, details on request' },
   { icon: Leaf, term: 'Visits to Suit the Garden', detail: 'Weekly in summer, less often over winter' },
   { icon: Users, term: 'Gardeners Guild Member', detail: 'Membership details on request' },
