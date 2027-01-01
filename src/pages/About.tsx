@@ -11,7 +11,7 @@ const About = () => (
   <>
     <Seo
       title="About Josh | JW Garden Services, Aylesbury"
-      description="Josh Worley, BCA-trained gardener in Bierton, just up the road from Aylesbury. Garden maintenance in and around Bucks, Beds and Herts."
+      description="Josh Worley, gardener in Bierton, just up the road from Aylesbury. Trained at Berkshire College of Agriculture. Garden maintenance in Bucks, Beds and Herts."
       path="/about"
     />
     <PageLayout

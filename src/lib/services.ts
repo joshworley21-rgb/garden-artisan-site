@@ -49,7 +49,7 @@ export const services: ServiceContent[] = [
       {
         heading: 'We\'re gardeners, not a mow and go',
         paragraphs: [
-          'Cutting grass and looking after a garden aren\'t the same job. I trained in horticulture at BCA and did an apprenticeship before starting JW Garden Services in 2017, so shrubs and roses get pruned at the right time of year. That means healthier plants and a lot more flower the next summer.',
+          'Cutting grass and looking after a garden aren\'t the same job. I trained in horticulture at Berkshire College of Agriculture (BCA) and did an apprenticeship before starting JW Garden Services in 2017, so shrubs and roses get pruned at the right time of year. That means healthier plants and a lot more flower the next summer.',
           'We\'re members of The Gardeners Guild, and we turn up with our own tools, so there\'s nothing for you to dig out of the shed.',
         ],
       },
